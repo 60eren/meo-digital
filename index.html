@@ -8,7 +8,7 @@
       name="description"
       content="Websites, die Anfragen bringen, und KI-Automatisierung, die Büroarbeit abnimmt. Für kleine Betriebe, Handwerk und lokale Geschäfte. Persönlich betreut, zum verbindlichen Festpreis."
     />
-    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="theme-color" content="#fae27c" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Meoform · Websites und KI-Automatisierung" />
     <meta
@@ -19,13 +19,9 @@
     <meta property="og:image" content="https://meoform.de/img/work/sorella-1400.webp" />
     <link rel="canonical" href="https://meoform.de/" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
-    />
-    <link rel="stylesheet" href="home.css?v=5" />
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="base.css?v=1" />
+    <link rel="stylesheet" href="home.css?v=6" />
 
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png" />
@@ -102,23 +98,23 @@
       <!-- ============ HERO ============ -->
       <section class="hero" id="top">
         <div class="wrap">
-          <p class="label hero-meta reveal">Meoform · Hamm · Webdesign und KI-Automatisierung</p>
-          <h1 class="heading-1 grad-text reveal" style="--d: 60ms">
+          <p class="label hero-meta">Meoform · Hamm · Webdesign und KI-Automatisierung</p>
+          <h1 class="heading-1">
             Websites, die Anfragen bringen.<br />
             KI, die Büroarbeit abnimmt.
           </h1>
           <div class="hero-row">
-            <p class="hero-lead body-lg reveal" style="--d: 120ms">
+            <p class="hero-lead body-lg">
               Für kleine Betriebe, Handwerk und lokale Geschäfte. Ein
               Ansprechpartner von der ersten Idee bis zum Livegang, zum
               verbindlichen Festpreis.
             </p>
-            <div class="hero-actions reveal" style="--d: 180ms">
+            <div class="hero-actions">
               <a href="#kontakt" class="btn btn-primary">Kostenloses Erstgespräch buchen</a>
               <a href="#demo" class="link-arrow">Live-Demo ansehen</a>
             </div>
           </div>
-          <ul class="hero-facts reveal" style="--d: 240ms">
+          <ul class="hero-facts">
             <li><span class="label">Preis</span>Festpreis vor Projektstart</li>
             <li><span class="label">Antwort</span>Innerhalb von 24 Stunden</li>
             <li>
@@ -128,7 +124,7 @@
           </ul>
         </div>
 
-        <div class="hero-work reveal" style="--d: 300ms">
+        <div class="hero-work">
           <a href="referenzen/lindner-holzwerk.html" class="hero-shot">
             <img
               src="img/work/holzwerk-1400.webp"
@@ -169,15 +165,21 @@
       <!-- ============ 01 LEISTUNGEN ============ -->
       <section class="section" id="leistungen" aria-labelledby="leistungen-h">
         <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">01 <span>Leistungen</span></p>
+          <header class="sec-head">
+            <p class="label sec-label">Leistungen</p>
             <h2 class="heading-2" id="leistungen-h">
               Zwei Leistungen.<br />Ein Ansprechpartner.
             </h2>
           </header>
 
           <div class="offers">
-            <article class="offer reveal">
+            <article class="offer">
+              <header class="offer-head">
+                <h3 class="heading-4">Websites</h3>
+                <p class="offer-terms">
+                  <span>ab 500&nbsp;€</span><span>online in 2 bis 3 Wochen</span>
+                </p>
+              </header>
               <div class="offer-visual anim" aria-hidden="true">
                 <svg class="ill ill-web" viewBox="0 0 320 180" fill="none">
                   <rect class="w-frame" x="20" y="14" width="280" height="152" rx="10" />
@@ -198,13 +200,6 @@
                   </g>
                 </svg>
               </div>
-              <header class="offer-head">
-                <p class="label">A</p>
-                <h3 class="heading-4">Websites</h3>
-                <p class="offer-terms">
-                  <span>ab 500&nbsp;€</span><span>online in 2 bis 3 Wochen</span>
-                </p>
-              </header>
               <ul class="offer-list">
                 <li>
                   <strong>Individuelles Design</strong>
@@ -234,7 +229,13 @@
               <a href="#kontakt" class="link-arrow">Website anfragen</a>
             </article>
 
-            <article class="offer offer-dark reveal" style="--d: 80ms" id="automatisierung">
+            <article class="offer offer-dark" id="automatisierung">
+              <header class="offer-head">
+                <h3 class="heading-4">KI-Automatisierung</h3>
+                <p class="offer-terms">
+                  <span>Festpreis nach Erstgespräch</span><span>erste Module oft in wenigen Tagen</span>
+                </p>
+              </header>
               <div class="offer-visual anim" aria-hidden="true">
                 <svg class="ill ill-auto" viewBox="0 0 320 180" fill="none">
                   <path class="a-path" d="M66 90 H160 H254" />
@@ -258,13 +259,6 @@
                   <text class="a-lbl" x="254" y="146">Tabelle</text>
                 </svg>
               </div>
-              <header class="offer-head">
-                <p class="label">B</p>
-                <h3 class="heading-4">KI-Automatisierung</h3>
-                <p class="offer-terms">
-                  <span>Festpreis nach Erstgespräch</span><span>erste Module oft in wenigen Tagen</span>
-                </p>
-              </header>
               <ol class="module-list">
                 <li class="module-tier label">Einstieg</li>
                 <li><span class="num">01</span><strong>Anfragen und Posteingang</strong><span>sortiert, fasst zusammen, schreibt Antwortentwürfe</span></li>
@@ -292,7 +286,7 @@
           </div>
 
           <!-- Mini-Demo: Rechnung erfassen (Modul 03) -->
-          <div class="mini-demo reveal" id="mini-demo">
+          <div class="mini-demo" id="mini-demo">
             <div class="mini-head">
               <p class="label">Mini-Demo <span>Modul 03 · Rechnungen und Belege</span></p>
               <h3 class="heading-5">Eine Rechnung kommt per E-Mail.<br />Der Rest passiert von selbst.</h3>
@@ -355,7 +349,7 @@
         <div class="demo-sticky">
           <div class="container demo-stage">
             <div class="demo-story">
-              <p class="label">02 <span>Live-Demo</span></p>
+              <p class="label sec-label">Live-Demo</p>
               <h2 class="heading-3">So arbeitet die KI in Ihrem Posteingang</h2>
               <p class="demo-now" id="demo-now" aria-live="polite">
                 Nachrichten kommen an
@@ -484,17 +478,17 @@
       <!-- ============ 03 ARBEITEN ============ -->
       <section class="section" id="arbeiten" aria-labelledby="arbeiten-h">
         <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">03 <span>Arbeiten</span></p>
+          <header class="sec-head">
+            <p class="label sec-label">Arbeiten</p>
             <h2 class="heading-2" id="arbeiten-h">Ausgewählte Projekte</h2>
           </header>
 
           <!--
-            Neues Projekt hinzufügen: ein <article class="work reveal" data-category="…"> in .work-grid kopieren.
+            Neues Projekt hinzufügen: ein <article class="work" data-category="…"> in .work-grid kopieren.
             Kategorien: handwerk | kosmetik | task-management
             Neue Kategorie: einen weiteren Button mit data-filter="…" ergänzen, die Zahl füllt sich automatisch.
           -->
-          <div class="work-filter reveal" role="group" aria-label="Projekte nach Branche filtern">
+          <div class="work-filter" role="group" aria-label="Projekte nach Branche filtern">
             <button type="button" class="chip" data-filter="alle" aria-pressed="true">Alle <span class="chip-count"></span></button>
             <button type="button" class="chip" data-filter="handwerk" aria-pressed="false">Handwerk <span class="chip-count"></span></button>
             <button type="button" class="chip" data-filter="kosmetik" aria-pressed="false">Kosmetik <span class="chip-count"></span></button>
@@ -503,7 +497,7 @@
           <p class="visually-hidden" id="work-status" role="status"></p>
 
           <div class="work-grid">
-            <article class="work reveal" data-category="kosmetik">
+            <article class="work" data-category="kosmetik">
               <a href="referenzen/sorella.html">
                 <div class="work-img">
                   <img src="img/work/sorella-1400.webp" srcset="img/work/sorella-800.webp 800w, img/work/sorella-1400.webp 1400w" sizes="(min-width: 960px) 45vw, 92vw" alt="Website Sorella Kosmetik auf Laptop und Smartphone" width="1400" height="794" loading="lazy" />
@@ -514,7 +508,7 @@
                 <span class="link-arrow">Fallstudie ansehen</span>
               </a>
             </article>
-            <article class="work reveal" data-category="handwerk" style="--d: 80ms">
+            <article class="work" data-category="handwerk">
               <a href="referenzen/voltwerk.html">
                 <div class="work-img">
                   <img src="img/work/voltwerk-1400.webp" srcset="img/work/voltwerk-800.webp 800w, img/work/voltwerk-1400.webp 1400w" sizes="(min-width: 960px) 45vw, 92vw" alt="Website Voltwerk mit dunklem Design und Energiefluss-Grafik" width="1400" height="933" loading="lazy" />
@@ -525,7 +519,7 @@
                 <span class="link-arrow">Fallstudie ansehen</span>
               </a>
             </article>
-            <article class="work reveal" data-category="handwerk">
+            <article class="work" data-category="handwerk">
               <a href="referenzen/lindner-holzwerk.html">
                 <div class="work-img">
                   <img src="img/work/holzwerk-1400.webp" srcset="img/work/holzwerk-800.webp 800w, img/work/holzwerk-1400.webp 1400w" sizes="(min-width: 960px) 45vw, 92vw" alt="Website Lindner Holzwerk mit Holzmaserung und großer Serifenschrift" width="1400" height="933" loading="lazy" />
@@ -536,7 +530,7 @@
                 <span class="link-arrow">Fallstudie ansehen</span>
               </a>
             </article>
-            <article class="work reveal" data-category="task-management" style="--d: 80ms">
+            <article class="work" data-category="task-management">
               <a href="referenzen/join.html">
                 <div class="work-img">
                   <img src="img/work/join-1400.webp" srcset="img/work/join-800.webp 800w, img/work/join-1400.webp 1400w" sizes="(min-width: 960px) 45vw, 92vw" alt="Kanban-Board der Web-App Join" width="1400" height="793" loading="lazy" />
@@ -548,7 +542,7 @@
               </a>
             </article>
           </div>
-          <p class="footnote reveal">
+          <p class="footnote">
             Eigenprojekte sind Arbeiten von Meoform für fiktive Unternehmen, keine Kundenaufträge.
           </p>
         </div>
@@ -557,18 +551,18 @@
       <!-- ============ 04 ÜBER MEOFORM ============ -->
       <section class="section section-alt" id="ueber-mich" aria-labelledby="ueber-h">
         <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">04 <span>Über Meoform</span></p>
+          <header class="sec-head">
+            <p class="label sec-label">Über Meoform</p>
             <h2 class="heading-2" id="ueber-h">Persönlich, sicher, planbar.</h2>
           </header>
           <div class="about">
             <div class="about-body">
-              <p class="about-lead heading-5 reveal">
+              <p class="about-lead heading-5">
                 Hinter Meoform stehe ich, Eren Özkan. Ich studiere IT-Sicherheit
                 an der Ruhr-Universität Bochum und baue Websites und
                 Automatisierungen, die sicher laufen und im Alltag wirklich helfen.
               </p>
-              <div class="skills reveal" style="--d: 80ms" aria-label="Kompetenzen">
+              <div class="skills" aria-label="Kompetenzen">
                 <div class="skill-group sg-web">
                   <p class="label">Web</p>
                   <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li></ul>
@@ -582,7 +576,7 @@
                   <ul><li>Websicherheit</li><li>Sichere Entwicklung</li><li>HTTPS und Formularschutz</li></ul>
                 </div>
               </div>
-              <dl class="about-facts reveal" style="--d: 120ms">
+              <dl class="about-facts">
                 <div>
                   <dt class="label">Ansprechpartner</dt>
                   <dd>Von der ersten Idee bis zum Livegang dieselbe Person. Antwort innerhalb von 24 Stunden.</dd>
@@ -600,8 +594,8 @@
       <!-- ============ 05 PREISE ============ -->
       <section class="section" id="preise" aria-labelledby="preise-h">
         <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">05 <span>Preise</span></p>
+          <header class="sec-head">
+            <p class="label sec-label">Preise</p>
             <div>
               <h2 class="heading-2" id="preise-h">Klare Pakete.<br />Verbindlicher Festpreis.</h2>
               <p class="sec-sub">
@@ -612,7 +606,7 @@
           </header>
 
           <div class="plans">
-            <article class="plan reveal">
+            <article class="plan">
               <h3 class="title-1">Start</h3>
               <p class="plan-price"><span>ab</span> 500&nbsp;€</p>
               <p class="plan-desc">Der Einstieg für kleine Läden.</p>
@@ -627,7 +621,7 @@
               <a href="#kontakt" class="btn btn-secondary btn-block">Start anfragen</a>
             </article>
 
-            <article class="plan plan-featured reveal" style="--d: 60ms">
+            <article class="plan plan-featured">
               <p class="plan-badge">Am häufigsten gewählt</p>
               <h3 class="title-1">Business</h3>
               <p class="plan-price"><span>ab</span> 1.200&nbsp;€</p>
@@ -646,7 +640,7 @@
               <a href="#kontakt" class="btn btn-primary btn-block">Business anfragen</a>
             </article>
 
-            <article class="plan reveal" style="--d: 120ms">
+            <article class="plan">
               <h3 class="title-1">Premium</h3>
               <p class="plan-price"><span>ab</span> 2.500&nbsp;€</p>
               <p class="plan-desc">Für Marken mit höchstem Anspruch.</p>
@@ -663,13 +657,13 @@
           </div>
 
           <div class="addons">
-            <div class="addon reveal">
+            <div class="addon">
               <p class="label">Sie haben schon eine Website?</p>
               <h3 class="title-1">Website-Sicherheitscheck <span class="addon-price">149&nbsp;€</span></h3>
               <p>Prüfung von HTTPS, Sicherheitseinstellungen, Formularen, Datenschutz und Aktualität, mit verständlichem Bericht und konkreten Empfehlungen.</p>
               <a href="#kontakt" class="link-arrow">Check anfragen</a>
             </div>
-            <div class="addon reveal" style="--d: 60ms">
+            <div class="addon">
               <p class="label">Für Firmen</p>
               <h3 class="title-1">KI-Automatisierung <span class="addon-price">individuell</span></h3>
               <p>Festpreis für die Einrichtung Ihrer Module nach dem Erstgespräch. Laufende Kosten, etwa für KI-Dienste, sehen Sie vorab im Angebot.</p>
@@ -684,8 +678,8 @@
       <!-- ============ 06 ABLAUF ============ -->
       <section class="section section-alt" id="ablauf" aria-labelledby="ablauf-h">
         <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">06 <span>Ablauf</span></p>
+          <header class="sec-head">
+            <p class="label sec-label">Ablauf</p>
             <h2 class="heading-2" id="ablauf-h">In vier Schritten<br />zum Ergebnis.</h2>
           </header>
           <ol class="steps" id="steps">
@@ -728,12 +722,12 @@
       <!-- ============ 07 FAQ ============ -->
       <section class="section" id="faq" aria-labelledby="faq-h">
         <div class="wrap faq-layout">
-          <header class="sec-head sec-head-stack reveal">
-            <p class="label">07 <span>FAQ</span></p>
+          <header class="sec-head sec-head-stack">
+            <p class="label sec-label">FAQ</p>
             <h2 class="heading-2" id="faq-h">Häufige Fragen</h2>
             <p class="sec-sub">Ihre Frage fehlt? <a href="#kontakt">Schreiben Sie mir.</a></p>
           </header>
-          <div class="faq reveal">
+          <div class="faq">
             <details>
               <summary>Was kostet eine Website?</summary>
               <p>Eine Website auf einer Seite gibt es ab 500&nbsp;€, mehrseitige Websites ab 1.200&nbsp;€, individuelle Projekte für Marken ab 2.500&nbsp;€. Nach dem Erstgespräch bekommen Sie ein verbindliches Festpreisangebot.</p>
@@ -773,8 +767,8 @@
       <!-- ============ 08 KONTAKT ============ -->
       <section class="section section-ink" id="kontakt" aria-labelledby="kontakt-h">
         <div class="wrap contact">
-          <div class="contact-text reveal">
-            <p class="label">08 <span>Kontakt</span></p>
+          <div class="contact-text">
+            <p class="label sec-label">Kontakt</p>
             <h2 class="heading-2" id="kontakt-h">Lassen Sie uns über Ihr Projekt sprechen.</h2>
             <p class="sec-sub">
               Ob neue Website oder KI-Automatisierung: Das Erstgespräch ist
@@ -787,7 +781,8 @@
             </dl>
           </div>
 
-          <form class="contact-form reveal" style="--d: 80ms" action="kontakt.php" method="post">
+          <form class="contact-form" action="kontakt.php" method="post">
+            <p class="form-alert" id="form-alert" role="alert"></p>
             <div class="field">
               <label for="name">Name <span aria-hidden="true">*</span></label>
               <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err" />
@@ -818,7 +813,7 @@
               Ihre Angaben werden nur zur Bearbeitung Ihrer Anfrage verwendet.
               Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
             </p>
-            <button type="submit" class="btn btn-light btn-block">Anfrage senden</button>
+            <button type="submit" class="btn btn-primary btn-block">Anfrage senden</button>
           </form>
         </div>
       </section>
@@ -838,6 +833,6 @@
       </div>
     </footer>
 
-    <script src="home.js?v=5"></script>
+    <script src="home.js?v=6"></script>
   </body>
 </html>

@@ -1,0 +1,329 @@
+/* Meoform · Grundlage für alle Seiten (Regeln: DESIGN.md) */
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --mist: #f1f4f8;
+  --ink: #17243d;
+  --ink-raised: #22314e;
+  --text: #3a4458;
+  --muted: #5b6579;
+  --line: #d6dce5;
+  --line-strong: #9aa5b7;
+  --blue: #2b4a78;
+  --sky: #a9c4e4;
+  --canary: #fae27c;
+  --canary-light: #fdf1b8;
+  --canary-line: #bda036;
+  --on-canary: #4a4a42;
+  --on-ink: #ffffff;
+  --on-ink-muted: #bcc7d8;
+  --ink-line: #47566f;
+  --error: #b3261e;
+
+  --r-field: 4px;
+  --r-btn: 6px;
+  --r-window: 10px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --wrap: 1280px;
+  --gutter: 20px;
+  --section: 80px;
+}
+@media (min-width: 640px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+@media (min-width: 900px) {
+  :root {
+    --gutter: 48px;
+    --section: 128px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-stretch: 88%;
+  font-weight: 620;
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+::selection {
+  background: var(--ink);
+  color: var(--canary);
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: var(--r-field);
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: 100;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: var(--r-btn);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+.wrap,
+.container {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Überschriften */
+.heading-1 {
+  font-size: clamp(2.5rem, 6.5vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+.heading-2 {
+  font-size: clamp(2.125rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.heading-3 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.heading-4 {
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.heading-5 {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.title-1 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.body-lg {
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+.label {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Buttons und Links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-btn);
+  background: var(--ink);
+  color: var(--on-ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-sm,
+.btn-small {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.9375rem;
+}
+.btn-secondary,
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-light {
+  background: var(--canary);
+  border-color: var(--canary);
+  color: var(--ink);
+}
+.btn-block {
+  width: 100%;
+}
+.btn[aria-busy="true"] {
+  opacity: 0.7;
+  pointer-events: none;
+}
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  .btn-secondary:hover,
+  .btn-ghost:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-ink);
+  }
+  .btn-light:hover {
+    background: var(--canary-light);
+    border-color: var(--canary-light);
+  }
+  .link-arrow:hover,
+  a:hover > .link-arrow {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Fußzeile */
+.site-footer {
+  background: var(--ink);
+  color: var(--on-ink-muted);
+  border-top: 1px solid var(--ink-line);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-block: 32px;
+  font-size: 0.9375rem;
+}
+.footer-inner img {
+  filter: brightness(0) invert(1);
+}
+.footer-inner ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.site-footer :focus-visible {
+  outline-color: var(--canary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer-inner a:hover {
+    color: var(--on-ink);
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn,
+  .link-arrow {
+    transition: none;
+  }
+}

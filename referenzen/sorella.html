@@ -8,7 +8,8 @@
       name="description"
       content="Eigenprojekt: Website für ein Kosmetikstudio mit Online-Terminbuchung und filterbarer Preisliste."
     />
-    <link rel="stylesheet" href="../style.css?v=3" />
+    <link rel="stylesheet" href="../base.css?v=1" />
+    <link rel="stylesheet" href="../seite.css?v=1" />
     <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
     <link
       rel="icon"
@@ -25,8 +26,7 @@
           ><img
             src="../img/logo/meo-logo.svg"
             alt="Meoform"
-            width="88"
-            height="32"
+            width="65" height="24"
         /></a>
         <a href="../index.html#kontakt" class="btn btn-small">Erstgespräch</a>
       </div>
@@ -34,7 +34,7 @@
 
     <main class="page">
       <div class="container narrow">
-        <a href="../index.html#referenzen" class="back">Alle Referenzen</a>
+        <a href="../index.html#arbeiten" class="back">Alle Referenzen</a>
 
         <p class="eyebrow">Fallstudie · Kosmetik &amp; Beauty</p>
         <h1>Sorella Kosmetik: Termine buchen, ohne anzurufen</h1>
@@ -68,12 +68,14 @@
         </dl>
 
         <div class="case-img">
-          <div class="project-img" aria-hidden="true">
+          <div class="project-img">
             <img
-              src="../img/logo/sorellaIMG.png"
+              src="../img/work/sorella-2000.webp"
+              srcset="../img/work/sorella-800.webp 800w, ../img/work/sorella-1400.webp 1400w, ../img/work/sorella-2000.webp 2000w"
+              sizes="(min-width: 1376px) 1280px, 94vw"
               alt="Startseite der Demo-Website Sorella Kosmetik auf Laptop und Smartphone"
-              width="1200"
-              height="800"
+              width="2000"
+              height="1135"
             />
           </div>
         </div>
@@ -109,7 +111,10 @@
           Details zu klären.
         </p>
 
-        <p>
+        <div class="case-actions">
+          <a href="../index.html#kontakt" class="btn"
+            >So eine Website möchte ich auch</a
+          >
           <a
             href="../sorella/index.html"
             class="btn btn-ghost"
@@ -117,13 +122,7 @@
             rel="noopener"
             >Live-Demo ansehen</a
           >
-        </p>
-
-        <p style="margin-top: 3rem">
-          <a href="../index.html#kontakt" class="btn"
-            >So eine Website möchte ich auch</a
-          >
-        </p>
+        </div>
       </div>
     </main>
 
@@ -133,8 +132,7 @@
           <img
             src="../img/logo/meo-logo.svg"
             alt="Meoform"
-            width="88"
-            height="32"
+            width="65" height="24"
           />
         </p>
         <nav aria-label="Rechtliches">

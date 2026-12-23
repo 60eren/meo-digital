@@ -8,7 +8,8 @@
       name="description"
       content="Eigenes Projekt: Web-App zur Aufgabenverwaltung mit Kanban-Board."
     />
-    <link rel="stylesheet" href="../style.css?v=3" />
+    <link rel="stylesheet" href="../base.css?v=1" />
+    <link rel="stylesheet" href="../seite.css?v=1" />
     <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
     <link
       rel="icon"
@@ -25,8 +26,7 @@
           ><img
             src="../img/logo/meo-logo.svg"
             alt="Meoform"
-            width="88"
-            height="32"
+            width="65" height="24"
         /></a>
         <a href="../index.html#kontakt" class="btn btn-small">Erstgespräch</a>
       </div>
@@ -34,7 +34,7 @@
 
     <main class="page">
       <div class="container narrow">
-        <a href="../index.html#referenzen" class="back">Alle Referenzen</a>
+        <a href="../index.html#arbeiten" class="back">Alle Referenzen</a>
 
         <p class="eyebrow">Fallstudie · Web-App</p>
         <h1>Join: Aufgaben im Team klar verteilen</h1>
@@ -68,16 +68,17 @@
 
         <!-- Ersetzen durch: <img src="../img/join-gross.webp" alt="Kanban-Board der Web-App Join" width="1200" height="800"> -->
         <div class="case-img">
-          <div class="project-img" aria-hidden="true">
+          <div class="project-img">
             <img
-              src="../img/logo/joinIMG.png"
+              src="../img/work/join-2000.webp"
+              srcset="../img/work/join-800.webp 800w, ../img/work/join-1400.webp 1400w, ../img/work/join-2000.webp 2000w"
+              sizes="(min-width: 1376px) 1280px, 94vw"
               alt="Kanban-Board der Web-App Join"
-              width="1200"
-              height="800"
+              width="2000"
+              height="1133"
             />
           </div>
         </div>
-        ´
         <h2>Ausgangslage</h2>
         <p>
           In kleinen Teams werden Aufgaben oft per Chat oder Zuruf verteilt.
@@ -107,7 +108,10 @@
           Nächstes fällig wird.
         </p>
 
-        <p>
+        <div class="case-actions">
+          <a href="../index.html#kontakt" class="btn"
+            >So eine Website möchte ich auch</a
+          >
           <a
             href="../Join/index.html"
             class="btn btn-ghost"
@@ -115,13 +119,7 @@
             rel="noopener"
             >Join ansehen</a
           >
-        </p>
-
-        <p style="margin-top: 3rem">
-          <a href="../index.html#kontakt" class="btn"
-            >So eine Website möchte ich auch</a
-          >
-        </p>
+        </div>
       </div>
     </main>
 
@@ -131,8 +129,7 @@
           <img
             src="../img/logo/meo-logo.svg"
             alt="Meoform"
-            width="88"
-            height="32"
+            width="65" height="24"
           />
         </p>
         <nav aria-label="Rechtliches">

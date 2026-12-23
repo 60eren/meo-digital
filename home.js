@@ -1,4 +1,4 @@
-/* meoform – Startseite (Redesign Editorial). Unterseiten nutzen weiterhin script.js */
+/* Meoform · Startseite */
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -31,7 +31,7 @@ if (toggle && panel) {
       toggle.focus();
     }
   });
-  matchMedia("(min-width: 960px)").addEventListener("change", (e) => {
+  matchMedia("(min-width: 900px)").addEventListener("change", (e) => {
     if (e.matches) setOpen(false);
   });
 }
@@ -64,29 +64,11 @@ if (navLinks.length && "IntersectionObserver" in window) {
     },
     { rootMargin: "-45% 0px -50% 0px" },
   );
-  // Hero hat keinen Navigationspunkt: dort Markierung entfernen
-  const hero = document.getElementById("top");
-  if (hero) map.set(hero, null);
+  // Abschnitte ohne Navigationspunkt (Hero, Ablauf, Kontakt …): Markierung entfernen
+  document.querySelectorAll("main > section").forEach((sec) => {
+    if (!map.has(sec)) map.set(sec, null);
+  });
   map.forEach((_, sec) => sec && spy.observe(sec));
-}
-
-/* ---------- Abschnitte beim Scrollen einblenden (einmalig) ---------- */
-const reveals = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !reduceMotion) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -48px 0px" },
-  );
-  reveals.forEach((el) => io.observe(el));
-} else {
-  reveals.forEach((el) => el.classList.add("is-visible"));
 }
 
 /* ---------- Tagline: Wörter werden beim Scrollen hell (an die Scrollposition gekoppelt) ---------- */
@@ -162,6 +144,11 @@ if (tagline && !reduceMotion) {
 const form = document.querySelector(".contact-form");
 if (form) {
   form.setAttribute("novalidate", "");
+  // kontakt.php leitet bei einem Fehler auf index.html?fehler=1#kontakt zurück
+  if (new URLSearchParams(location.search).has("fehler")) {
+    document.getElementById("form-alert").textContent =
+      "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal oder schreiben Sie an info@meoform.de.";
+  }
   const msgs = {
     name: "Bitte geben Sie Ihren Namen ein.",
     email: "Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de.",
@@ -778,11 +765,6 @@ if (workBtns.length && works.length) {
     b.querySelector(".chip-count").textContent = n;
     if (n === 0) b.hidden = true;
   });
-  const layout = () =>
-    works
-      .filter((w) => !w.hidden)
-      .forEach((w, i) => w.classList.toggle("is-offset", i % 2 === 1));
-  layout();
   workBtns.forEach((btn) =>
     btn.addEventListener("click", () => {
       const f = btn.dataset.filter;
@@ -795,13 +777,11 @@ if (workBtns.length && works.length) {
         w.hidden = !show;
         w.classList.remove("is-entering");
         if (show) {
-          w.classList.add("is-visible");
-          w.style.setProperty("--n", shown++);
+          shown++;
           void w.offsetWidth;
           w.classList.add("is-entering");
         }
       });
-      layout();
       workStatus.textContent = `${shown} ${shown === 1 ? "Projekt" : "Projekte"}: ${labelOf(btn)}`;
     }),
   );
