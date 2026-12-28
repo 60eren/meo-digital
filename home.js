@@ -194,6 +194,24 @@ if (form) {
   });
 }
 
+/* ---------- Hero: Driftwave-Hintergrund ---------- */
+const driftCanvas = document.querySelector(".driftwave");
+if (driftCanvas && window.Driftwave) {
+  window.driftwave = Driftwave(driftCanvas, {
+    seed: 808,
+    speed: 1,
+    lines: 2800,
+    sand: "#bdbab0",
+    ink: "#111113",
+    // Hinter Text werden die Linien leiser (0 = unsichtbar)
+    calm: [
+      { selector: "h1", floor: 0.045 },
+      { selector: ".hero-meta, .hero-lead, .link-arrow, .hero-facts li", floor: 0.03 },
+      { selector: ".hero-work .caption", floor: 0.03 },
+    ],
+  });
+}
+
 /* ---------- Aktuelles Jahr im Footer ---------- */
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();

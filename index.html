@@ -19,13 +19,8 @@
     <meta property="og:image" content="https://meoform.de/img/work/sorella-1400.webp" />
     <link rel="canonical" href="https://meoform.de/" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
-    />
-    <link rel="stylesheet" href="home.css?v=5" />
+    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="home.css?v=6" />
 
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png" />
@@ -101,6 +96,7 @@
     <main id="main">
       <!-- ============ HERO ============ -->
       <section class="hero" id="top">
+        <canvas class="driftwave" aria-hidden="true"></canvas>
         <div class="wrap">
           <p class="label hero-meta reveal">Meoform · Hamm · Webdesign und KI-Automatisierung</p>
           <h1 class="heading-1 grad-text reveal" style="--d: 60ms">
@@ -628,7 +624,7 @@
             </article>
 
             <article class="plan plan-featured reveal" style="--d: 60ms">
-              <p class="plan-badge">Am häufigsten gewählt</p>
+              <p class="plan-badge">Empfohlen</p>
               <h3 class="title-1">Business</h3>
               <p class="plan-price"><span>ab</span> 1.200&nbsp;€</p>
               <p class="plan-desc">Für Unternehmen, die online überzeugen wollen.</p>
@@ -838,6 +834,7 @@
       </div>
     </footer>
 
-    <script src="home.js?v=5"></script>
+    <script src="driftwave.js?v=1"></script>
+    <script src="home.js?v=6"></script>
   </body>
 </html>
