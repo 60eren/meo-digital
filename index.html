@@ -3,24 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Meoform · Websites und KI-Automatisierung für Betriebe</title>
+    <title>Webdesign für Handwerk und kleine Betriebe in Hamm · Meoform</title>
     <meta
       name="description"
-      content="Websites, die Anfragen bringen, und KI-Automatisierung, die Büroarbeit abnimmt. Für kleine Betriebe, Handwerk und lokale Geschäfte. Persönlich betreut, zum verbindlichen Festpreis."
+      content="Websites, die Anfragen bringen. Für Handwerk und kleine Betriebe in Hamm und Umgebung, ab 400 € zum verbindlichen Festpreis, mit einem festen Ansprechpartner."
     />
-    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="theme-color" content="#cfcfcd" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Meoform · Websites und KI-Automatisierung" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="Meoform · Websites, die Anfragen bringen" />
     <meta
       property="og:description"
-      content="Websites, die Anfragen bringen. Automatisierung, die Büroarbeit abnimmt. Zum Festpreis, mit einem festen Ansprechpartner."
+      content="Webdesign aus Hamm für Handwerk und kleine Betriebe. Zum Festpreis, mit einem festen Ansprechpartner."
     />
     <meta property="og:url" content="https://meoform.de/" />
-    <meta property="og:image" content="https://meoform.de/img/work/sorella-1400.webp" />
+    <meta property="og:image" content="https://meoform.de/img/hero/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://meoform.de/" />
 
-    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="home.css?v=6" />
+    <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="meo.css?v=2" />
+    <link rel="stylesheet" href="home.css?v=12" />
 
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png" />
@@ -28,6 +33,13 @@
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
     <script>
       document.documentElement.classList.add("js");
+      // Vorhang nur, wenn jemand von außen kommt. Nichts wird im Browser gespeichert.
+      (() => {
+        const nav = performance.getEntriesByType?.("navigation")[0];
+        const intern = document.referrer.startsWith(location.origin + "/");
+        if (nav?.type === "navigate" && !intern && !location.hash && !location.search)
+          document.documentElement.classList.add("intro");
+      })();
     </script>
 
     <script type="application/ld+json">
@@ -48,134 +60,343 @@
           "addressLocality": "Hamm",
           "addressCountry": "DE"
         },
-        "areaServed": "DE"
+        "areaServed": [{ "@type": "City", "name": "Hamm" }, { "@type": "Country", "name": "Deutschland" }]
       }
     </script>
   </head>
-  <body class="home">
+  <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol><symbol id="i-again" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4v5h-5" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h2.8l1.7 4.2-2.1 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4.2 1.7v2.8a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6.5h16v11H4zM4 7l8 6.5L20 7" /></symbol></svg>
+    <div class="curtain" aria-hidden="true"><img src="img/logo/meo-logo-weiss.svg" alt="" width="152" height="56" /></div>
 
-    <!-- ============ NAVIGATION ============ -->
     <header class="site-header">
-      <nav class="nav" aria-label="Hauptnavigation">
-        <a href="#top" class="nav-logo" aria-label="Meoform, zum Seitenanfang">
-          <img src="img/logo/meo-logo.svg" alt="" width="66" height="24" />
+      <div class="shell head-in">
+        <a href="#top" class="head-logo" aria-label="Meoform, zum Seitenanfang">
+          <img src="img/logo/meo-logo.svg" alt="" width="76" height="28" />
         </a>
-        <ul class="nav-links">
-          <li><a href="#leistungen">Leistungen</a></li>
-          <li><a href="#demo">Live-Demo</a></li>
-          <li><a href="#arbeiten">Arbeiten</a></li>
-          <li><a href="#preise">Preise</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-        <a href="#kontakt" class="btn btn-primary btn-sm nav-cta">Erstgespräch</a>
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="nav-panel"
-        >
-          <span class="visually-hidden">Menü öffnen</span>
-          <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
-        </button>
-      </nav>
-      <div class="nav-panel" id="nav-panel">
-        <ul>
-          <li><a href="#leistungen">Leistungen</a></li>
-          <li><a href="#demo">Live-Demo</a></li>
-          <li><a href="#arbeiten">Arbeiten</a></li>
-          <li><a href="#ueber-mich">Über Meoform</a></li>
-          <li><a href="#preise">Preise</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
-        </ul>
-        <a href="#kontakt" class="btn btn-primary">Kostenloses Erstgespräch buchen</a>
+        <nav class="head-nav" aria-label="Hauptnavigation">
+          <ul>
+            <li><a href="#arbeiten">Beispiel</a></li>
+            <li><a href="#ki">KI-Demo</a></li>
+            <li><a href="#preise">Preise</a></li>
+            <li><a href="#ablauf">Ablauf</a></li>
+            <li><a href="#ueber-mich">Über mich</a></li>
+            <li><a href="#leistungen">Leistungen</a></li>
+            <li><a href="#faq">Fragen</a></li>
+          </ul>
+        </nav>
+        <div class="head-end">
+          <a href="tel:+4915775003568" class="chip-btn chip-tel" aria-label="Anrufen: +49 157 75003568"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg><span class="wide">+49 157 75003568</span></a>
+          <a href="#kontakt" class="pill dark head-cta" data-ask="">Erstgespräch</a>
+          <button type="button" class="chip-btn" id="menu-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" aria-label="Menü"><svg class="i" aria-hidden="true"><use href="#i-menu" /></svg><span class="wide">Menü</span></button>
+        </div>
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <!-- ============ HERO ============ -->
       <section class="hero" id="top">
-        <canvas class="driftwave" aria-hidden="true"></canvas>
-        <div class="wrap">
-          <p class="label hero-meta reveal">Meoform · Hamm · Webdesign und KI-Automatisierung</p>
-          <h1 class="heading-1 grad-text reveal" style="--d: 60ms">
-            Websites, die Anfragen bringen.<br />
-            KI, die Büroarbeit abnimmt.
-          </h1>
-          <div class="hero-row">
-            <p class="hero-lead body-lg reveal" style="--d: 120ms">
-              Für kleine Betriebe, Handwerk und lokale Geschäfte. Ein
-              Ansprechpartner von der ersten Idee bis zum Livegang, zum
-              verbindlichen Festpreis.
+        <p class="wordmark" aria-hidden="true">meoform</p>
+        <div class="shell hero-in">
+          <div class="hero-l">
+            <p class="eyebrow hero-a" style="--d: 100ms">Webdesign aus Hamm</p>
+            <h1>
+              <span class="ln"><span style="--ld: 150ms">Websites, </span></span>
+              <span class="ln"><span style="--ld: 250ms">die Anfragen </span></span>
+              <span class="ln"><span style="--ld: 350ms">bringen.</span></span>
+            </h1>
+            <p class="hero-sub hero-a" style="--d: 400ms">
+              Für Handwerk und kleine Betriebe in Hamm und Umgebung. Ab
+              400&nbsp;€, zum Festpreis, den Sie vor dem Start kennen.
             </p>
-            <div class="hero-actions reveal" style="--d: 180ms">
-              <a href="#kontakt" class="btn btn-primary">Kostenloses Erstgespräch buchen</a>
-              <a href="#demo" class="link-arrow">Live-Demo ansehen</a>
+            <div class="row hero-a" style="--d: 500ms">
+              <a href="#kontakt" class="pill dark arrow" data-ask=""><span>Kostenloses Erstgespräch</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a>
+              <a href="#arbeiten" class="pill outline"><span>Beispiel ansehen</span></a>
             </div>
           </div>
-          <ul class="hero-facts reveal" style="--d: 240ms">
-            <li><span class="label">Preis</span>Festpreis vor Projektstart</li>
-            <li><span class="label">Antwort</span>Innerhalb von 24 Stunden</li>
-            <li>
-              <span class="label">Sicherheit</span>IT-Sicherheit aus dem Studium
-              an der Ruhr&#8209;Universität Bochum
-            </li>
-          </ul>
-        </div>
 
-        <div class="hero-work reveal" style="--d: 300ms">
-          <a href="referenzen/lindner-holzwerk.html" class="hero-shot">
-            <img
-              src="img/work/holzwerk-1400.webp"
-              srcset="img/work/holzwerk-800.webp 800w, img/work/holzwerk-1400.webp 1400w"
-              sizes="(min-width: 960px) 46vw, 90vw"
-              alt="Startseite der Website Lindner Holzwerk"
-              width="1400"
-              height="933"
-              fetchpriority="high"
-            />
-            <span class="caption">Lindner Holzwerk <em>Eigenprojekt</em></span>
-          </a>
-          <a href="referenzen/sorella.html" class="hero-shot">
-            <img
-              src="img/work/sorella-800.webp"
-              srcset="img/work/sorella-800.webp 800w, img/work/sorella-1400.webp 1400w"
-              sizes="(min-width: 960px) 26vw, 70vw"
-              alt="Startseite der Website Sorella Kosmetik"
-              width="800"
-              height="454"
-            />
-            <span class="caption">Sorella Kosmetik <em>Eigenprojekt</em></span>
-          </a>
-          <a href="referenzen/voltwerk.html" class="hero-shot">
-            <img
-              src="img/work/voltwerk-800.webp"
-              srcset="img/work/voltwerk-800.webp 800w, img/work/voltwerk-1400.webp 1400w"
-              sizes="(min-width: 960px) 26vw, 70vw"
-              alt="Startseite der Website Voltwerk Elektro und Solar"
-              width="800"
-              height="533"
-            />
-            <span class="caption">Voltwerk Elektro <em>Eigenprojekt</em></span>
-          </a>
+          <figure class="hero-v hero-a" style="--d: 200ms">
+            <div class="modell" id="modell">
+              <img
+                class="fertig"
+                src="img/hero/fertig-960.webp"
+                srcset="img/hero/fertig-960.webp 960w, img/hero/fertig-1600.webp 1600w"
+                sizes="(min-width: 1200px) 46rem, (min-width: 768px) 52vw, 100vw"
+                alt="Ein Handy mit der Website von Möbelmontage Holtmar, darauf eine fertige Küche, steht in einem Eichenklotz. Dahinter bildet ein gelber Zollstock die Form eines Hauses."
+                width="1600"
+                height="1760"
+              />
+              <img class="start" src="img/hero/start.webp" alt="" width="832" height="916" fetchpriority="high" />
+              <canvas aria-hidden="true"></canvas>
+              <button type="button" class="noch" id="film-noch" aria-label="Animation wiederholen" title="Animation wiederholen" hidden><svg class="i" aria-hidden="true"><use href="#i-again" /></svg></button>
+            </div>
+            <figcaption><span class="cap-t">Vom Entwurf zur fertigen Website.</span><span class="cap-m">Mit der Maus den Entwurf freilegen.</span> Möbelmontage Holtmar, Eigenprojekt</figcaption>
+          </figure>
+
+          <div class="hero-r">
+            <dl class="zusagen hero-a" style="--d: 550ms">
+              <div><dt>Preis</dt><dd>Steht fest, bevor es losgeht</dd></div>
+              <div><dt>Antwort</dt><dd>Innerhalb von 24 Stunden</dd></div>
+              <div><dt>Website online</dt><dd>In der Regel nach 2 bis 3 Wochen</dd></div>
+              <div><dt>Betreuung</dt><dd>3 Monate inklusive bei Start und Business</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="shell hero-end hero-a" style="--d: 800ms; --y: 0px">
+          <span>Für Elektro, Maler, Sanitär, Tischler, Fliesen, Kosmetik und Läden</span>
+          <span class="mid"><span class="nb">IT-Sicherheit</span> aus dem Studium an der Ruhr-Universität Bochum</span>
+          <a href="#arbeiten">Weiter <svg class="i" aria-hidden="true"><use href="#i-down" /></svg></a>
         </div>
       </section>
 
-      <!-- ============ 01 LEISTUNGEN ============ -->
-      <section class="section" id="leistungen" aria-labelledby="leistungen-h">
-        <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">01 <span>Leistungen</span></p>
-            <h2 class="heading-2" id="leistungen-h">
-              Zwei Leistungen.<br />Ein Ansprechpartner.
-            </h2>
+      <!-- ============ VERSPRECHEN ============ -->
+      <section class="shell promise" aria-label="Versprechen">
+        <svg class="bars" viewBox="0 0 28 48" fill="none" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="M4 4h20" /><path d="M4 24h15" /><path d="M4 44h20" /></svg>
+        <div class="promise-r">
+          <h2 data-tagline>Ihre Website arbeitet, wenn Ihr Laden geschlossen ist. <em>Ihre Automatisierung, während Sie beim Kunden sind.</em></h2>
+          <div class="promise-end rv" style="--y: 12px; --d: 150ms">
+            <p>Ein Ansprechpartner, von der ersten Idee bis zum Livegang.</p>
+            <a href="#ueber-mich" class="pill outline arrow"><span>Über mich</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ARBEITEN ============ -->
+      <section class="sec" id="arbeiten" aria-labelledby="arbeiten-h">
+        <div class="shell">
+          <h2 class="h2 sec-l" id="arbeiten-h" data-lines="100">So kann Ihre Website aussehen</h2>
+          <article class="work on-ink rv" style="--y: 48px">
+            <a class="work-img" href="referenzen/moebelmontage-holtmar.html" tabindex="-1" aria-hidden="true"><img src="img/work/holtmar-800.webp" srcset="img/work/holtmar-800.webp 800w, img/work/holtmar-1400.webp 1400w, img/work/holtmar-2000.webp 2000w" sizes="(min-width: 1408px) 50rem, (min-width: 900px) 56vw, 90vw" alt="" width="1400" height="933" loading="lazy" /></a>
+            <div class="work-txt">
+              <p class="work-k">Küchen und Möbel <em>Eigenprojekt</em></p>
+              <h3>Möbelmontage Holtmar</h3>
+              <p class="work-d">Beim Scrollen wird aus Kartons eine fertige Küche. So ist sofort klar, was der Betrieb macht.</p>
+              <ul class="ticks">
+                <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Anfrage gleich mit Foto</li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Fragen zu Preis und Termin vorab geklärt</li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>Eigene 3D-Bilder statt Stockfotos</li>
+              </ul>
+              <a href="referenzen/moebelmontage-holtmar.html" class="pill outline arrow"><span>Projekt ansehen<span class="visually-hidden">: Möbelmontage Holtmar</span></span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a>
+            </div>
+          </article>
+          <p class="footnote">
+            Möbelmontage Holtmar ist ein Eigenprojekt von Meoform für ein fiktives
+            Unternehmen, kein Kundenauftrag.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ KI ============ -->
+      <section class="sec" id="ki" aria-labelledby="ki-h">
+        <div class="shell">
+          <header class="sec-l sec-split">
+            <div>
+              <h2 class="h2" id="ki-h" data-lines="100">KI, die Büroarbeit abnimmt</h2>
+            </div>
+            <p class="sub rv">Auf Wunsch dazu. Hier am Beispiel Posteingang: Die KI sortiert Ihre Nachrichten, liest mit und bereitet die Antwort vor. Verschickt wird erst, wenn Sie freigeben.</p>
           </header>
 
-          <div class="offers">
-            <article class="offer reveal">
-              <div class="offer-visual anim" aria-hidden="true">
-                <svg class="ill ill-web" viewBox="0 0 320 180" fill="none">
+          <!-- Demo: gerendertes Foto (img/ki), das Mailprogramm im Laptop ist echtes HTML. Ablauf in home.js.
+               Ohne JavaScript steht hier eine fertig bearbeitete Nachricht. -->
+          <div class="demo" id="demo" role="region" aria-labelledby="demo-h">
+            <div class="demo-head">
+              <h3 class="h3" id="demo-h">So arbeitet die KI in Ihrem Posteingang</h3>
+              <p class="demo-hint">Wählen Sie im Laptop eine Nachricht aus.</p>
+            </div>
+            <div class="szene-w" id="szene-w"><div class="szene" id="szene">
+              <picture>
+                <source media="(min-width: 87em)" type="image/avif" srcset="img/ki/quer-1344.avif 1344w, img/ki/quer-2560.avif 2560w" sizes="(min-width: 88rem) 84rem, 95vw" width="2560" height="1587" />
+                <source media="(min-width: 87em)" srcset="img/ki/quer-1344.webp" width="2560" height="1587" />
+                <source type="image/avif" srcset="img/ki/hoch-800.avif 800w, img/ki/hoch-1900.avif 1900w" sizes="max(100vw, 66rem)" width="1900" height="2660" />
+                <img src="img/ki/hoch-800.webp" width="1900" height="2660" loading="lazy" decoding="async" alt="Ein aufgeklappter Laptop steht auf einem hellen Tisch in der Sonne." />
+              </picture>
+              <div class="tel" id="tel" role="group" aria-label="Beispiel-App: Posteingang von Malerbetrieb Schneider">
+                <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span class="tb-t">Malerbetrieb Schneider</span><span class="tb-s"><svg class="ti" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>Suchen</span></div>
+                <div class="insel" id="insel" aria-hidden="true"><svg class="ti ti-ki" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5c.9 5.6 3.9 8.6 9.5 9.5-5.6.9-8.6 3.9-9.5 9.5-.9-5.6-3.9-8.6-9.5-9.5 5.6-.9 8.6-3.9 9.5-9.5z" /></svg><span class="insel-t" id="insel-t"></span><span class="insel-w"><i></i><i></i><i></i><i></i></span></div>
+                <div class="sp sp-l" id="tv-liste">
+                  <p class="sp-h">Posteingang</p>
+                  <ul class="tms" aria-label="Beispiel-Nachrichten">
+                      <li class="tm" data-i="2"><div class="tm-b"><span class="tm-n">Thomas Wagner</span><span class="tm-z">10:31</span><span class="tm-s">Farbe blättert ab, bitte melden</span><span class="tm-w"><span class="tm-v" aria-hidden="true">im Treppenhaus, das Sie vor drei Wochen</span><span class="chip rot">Dringend</span></span></div></li>
+                      <li class="tm" data-i="0"><div class="tm-b"><span class="tm-n">Sabine Becker</span><span class="tm-z">08:12</span><span class="tm-s">Angebot für Wohnzimmer und Flur</span><span class="tm-w"><span class="tm-v" aria-hidden="true">wir möchten unser Wohnzimmer (ca. 35 m²)</span><span class="chip gelb">Angebotsanfrage</span></span></div></li>
+                      <li class="tm" data-i="1"><div class="tm-b"><span class="tm-n">Farbenhandel Krüger</span><span class="tm-z">09:47</span><span class="tm-s">Ihre Lieferung kommt morgen</span><span class="tm-w"><span class="tm-v" aria-hidden="true">Ihre Bestellung ist unterwegs</span><span class="chip grau">Lieferung</span></span></div></li>
+                      <li class="tm tm-x" aria-hidden="true"><div class="tm-b"><span class="tm-n">Super-Leads GmbH</span><span class="tm-z">11:05</span><span class="tm-s">1000 neue Kunden in 30 Tagen!</span><span class="tm-w"><span class="tm-v" aria-hidden="true">mit unserem Paket bekommen Sie</span><span class="chip grau">Werbung</span></span></div></li>
+                      <li class="tm-o" data-i="3"><div class="tm-b"><svg class="ti" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l2.2 2.4h7.2A2.5 2.5 0 0 1 21 9.9v6.6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z" /></svg><span>Werbung</span><span class="tm-o1">1 aussortiert</span></div></li>
+                      <li class="tm-alt" id="tm-alt"><p>Gestern</p><p><strong>Hausverwaltung Nord</strong><span>16:20</span><span>Termin passt, vielen Dank</span></p><p><strong>Praxis am Markt</strong><span>11:48</span><span>Schlüssel liegt am Empfang</span></p></li>
+                  </ul>
+                </div>
+                <div class="sp sp-m">
+                  <p class="leer" id="leer" aria-hidden="true"><svg class="ti" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" /><path d="m4 7.5 8 6 8-6" /></svg>Keine Nachricht gewählt</p>
+                  <div class="brief is-on" id="tv-mail">
+                    <p class="tv-s" id="tv-s" tabindex="-1">Angebot für Wohnzimmer und Flur</p>
+                    <p class="tv-von"><strong id="tv-von">Sabine Becker</strong><span id="tv-zeit">heute, 08:12</span></p>
+                    <div class="tv-text"><p id="tv-text">Guten Tag,
+wir möchten unser <span class="hl">Wohnzimmer (ca. 35 m²) und den Flur</span> neu streichen lassen. Geht das noch <span class="hl">vor dem 20. Dezember</span>? Wir wohnen in der <span class="hl">Lindenstraße 12 in Hamm</span> und sind unter <span class="hl">0151 2345678</span> erreichbar.
+Viele Grüße
+<span class="hl">Sabine Becker</span></p><span class="tv-licht" id="tv-licht" aria-hidden="true"></span></div>
+                  </div>
+                </div>
+                <div class="sp sp-r">
+                  <p class="bl-h sp-h"><svg class="ti ti-ki" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5c.9 5.6 3.9 8.6 9.5 9.5-5.6.9-8.6 3.9-9.5 9.5-.9-5.6-3.9-8.6-9.5-9.5 5.6-.9 8.6-3.9 9.5-9.5z" /></svg>KI-Assistent<span class="chip gelb" id="bl-chip">Angebotsanfrage</span></p>
+                  <p class="ki-leer" id="ki-leer" aria-hidden="true">Liest mit, sobald Sie eine Nachricht öffnen.</p>
+                  <div class="ki-a is-on" id="ki-a">
+                    <dl class="bl-d" id="bl-d"><div><dt>Kundin</dt><dd>Sabine Becker</dd></div><div><dt>Telefon</dt><dd>0151 2345678</dd></div><div><dt>Fläche</dt><dd>35 m² und Flur</dd></div><div><dt>Termin</dt><dd>vor dem 20.12.</dd></div><div style="grid-column: 1 / -1"><dt>Adresse</dt><dd>Lindenstraße 12, Hamm</dd></div></dl>
+                    <div class="bl-stapel">
+                      <div class="bl-e is-on" id="bl-e">
+                        <p class="bl-h">Antwortentwurf</p>
+                        <p class="bl-t" id="bl-t">Guten Tag Frau Becker,
+gern streichen wir Ihr Wohnzimmer und den Flur. Für das Angebot sehe ich mir die Räume kurz an. Passt Ihnen Donnerstag um 16 Uhr?
+Viele Grüße
+Malerbetrieb Schneider</p>
+                        <span id="bl-platz"></span>
+                      </div>
+                      <div class="bl-f" id="bl-f">
+                        <p class="bl-h" id="bl-fh" tabindex="-1"></p>
+                        <ul class="bl-l" id="bl-l"></ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tel-flug" id="tel-flug" aria-hidden="true"></div>
+                <span class="zeiger" id="zeiger" aria-hidden="true"><b><i></i><svg viewBox="0 0 24 24"><path d="M5 2.5v16.2l4.1-3.9 2.7 6.2 3-1.3-2.7-6.1h5.7z" /></svg></b></span>
+                <span class="tel-dim" id="tel-dim" aria-hidden="true"></span>
+                <span class="glas" aria-hidden="true"></span>
+              </div>
+            </div></div>
+            <ol class="demo-steps" id="demo-steps">
+              <li><strong>Nachrichten kommen an</strong><span><span class="nb">E-Mails</span> und Anfragen aus dem Formular landen im Posteingang.</span></li>
+              <li><strong>Die KI sortiert</strong><span>Dringendes steht oben, Werbung ist aus dem Weg.</span></li>
+              <li><strong>Sie liest mit</strong><span>Name, Telefon, Ort und Wunsch werden erkannt.</span></li>
+              <li><strong>Die Antwort liegt bereit</strong><span>Ein Entwurf in Ihrem Ton, fertig zum Prüfen.</span></li>
+              <li><strong>Sie geben frei</strong><span>Kundin und Termin sind danach schon eingetragen.</span></li>
+            </ol>
+            <div class="demo-k"><button type="button" class="pill outline" id="demo-play" hidden>Ablauf abspielen</button><button type="button" class="pill outline" id="demo-ganz" hidden>Ganzer Laptop</button></div>
+            <p class="visually-hidden" id="demo-status" role="status"></p>
+          </div>
+          <p class="footnote">
+            Alle Namen, Nachrichten und Daten in dieser Demo sind frei erfunden.
+            Es werden keine Daten gesendet oder gespeichert.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ PREISE ============ -->
+      <section class="sec" id="preise" aria-labelledby="preise-h">
+        <div class="shell">
+          <header class="sec-l sec-split">
+            <div>
+              <h2 class="h2" id="preise-h" data-lines="100">Klare Pakete, verbindlicher Festpreis</h2>
+            </div>
+            <p class="sub rv">Einstiegspreise zur Orientierung. Das verbindliche Angebot erhalten Sie nach dem kostenlosen Erstgespräch.</p>
+          </header>
+          <div class="plans">
+            <article class="plan rv" style="--y: 32px">
+              <header><h3>Start</h3></header>
+              <p class="plan-p"><span>ab</span> 400&nbsp;€</p>
+              <p class="plan-d">Der Einstieg für kleine Läden.</p>
+              <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Website auf einer Seite</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Optimiert für Handy und Tablet</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Kontaktformular und Karte</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Sicherheitsgrundpaket</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>2 Korrekturschleifen</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>3 Monate Betreuung inklusive, danach 39&nbsp;€ im Monat</span></li></ul>
+              <a href="#kontakt" class="pill outline arrow" data-ask="Paket Start"><span>Start anfragen</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a>
+            </article>
+            <article class="plan plan-ink on-ink rv" style="--y: 32px">
+              <header><h3>Business</h3><span class="plan-tip">Empfohlen</span></header>
+              <p class="plan-p"><span>ab</span> 1.000&nbsp;€</p>
+              <p class="plan-d">Für Unternehmen, die online überzeugen wollen.</p>
+              <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Bis zu 5 Seiten</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Hochwertiges, individuelles Design</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Verkaufspsychologische Struktur</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Optimiert für die Google-Suche</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Einrichtung Google-Unternehmensprofil</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Erweitertes Sicherheitspaket</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Änderungen per <span class="nb">E-Mail</span></span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>3 Korrekturschleifen</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>3 Monate Betreuung inklusive, danach 39&nbsp;€ im Monat</span></li></ul>
+              <a href="#kontakt" class="pill white arrow" data-ask="Paket Business"><span>Business anfragen</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a>
+            </article>
+            <article class="plan rv" style="--y: 32px">
+              <header><h3>Premium</h3></header>
+              <p class="plan-p"><span>ab</span> 2.000&nbsp;€</p>
+              <p class="plan-d">Für Marken mit höchstem Anspruch.</p>
+              <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Mehr als 5 Seiten, individuell geplant</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Durchdachtes Markenerlebnis</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span><span class="nb">KI-Automatisierung</span> und <span class="nb">KI-Chat-Assistent</span></span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Erweiterte Google-Optimierung</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Individuelles Sicherheitskonzept</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Persönliche Betreuung inklusive</span></li></ul>
+              <a href="#kontakt" class="pill outline arrow" data-ask="Paket Premium"><span>Premium anfragen</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a>
+            </article>
+          </div>
+          <p class="footnote">Alle Preise sind Endpreise. Gemäß §&nbsp;19&nbsp;UStG wird keine Umsatzsteuer berechnet.</p>
+        </div>
+      </section>
+
+      <!-- ============ ABLAUF ============ -->
+      <section class="sec" id="ablauf" aria-labelledby="ablauf-h">
+        <div class="shell">
+          <header class="sec-l">
+            <h2 class="h2" id="ablauf-h" data-lines="100">In vier Schritten zur Website</h2>
+          </header>
+          <div class="zoll-wrap" id="steps">
+          <div class="zoll-band" aria-hidden="true"><i><i><i><i></i></i></i></i></div>
+          <ol class="zoll">
+            <li style="--i: 0">
+              <span class="zoll-glied" aria-hidden="true"></span>
+              <p class="zoll-zeit">Tag 1</p>
+              <div class="zoll-txt">
+                <h3>Erstgespräch</h3>
+                <p>Kostenlos und unverbindlich. Wir besprechen Ziele, Abläufe und Wünsche, telefonisch oder per Video.</p>
+              </div>
+            </li>
+            <li style="--i: 1">
+              <span class="zoll-glied" aria-hidden="true"></span>
+              <p class="zoll-zeit">3 bis 5 Tage</p>
+              <div class="zoll-txt">
+                <h3>Konzept und Angebot</h3>
+                <p>Sie erhalten ein Designkonzept oder einen Automatisierungsplan mit verbindlichem Festpreis. Erst dann geht es los.</p>
+              </div>
+            </li>
+            <li style="--i: 2">
+              <span class="zoll-glied" aria-hidden="true"></span>
+              <p class="zoll-zeit">1 bis 2 Wochen</p>
+              <div class="zoll-txt">
+                <h3>Umsetzung</h3>
+                <p>Ihre Website entsteht oder Ihre Automatisierung wird mit echten Beispielen getestet. Sie geben Feedback, bis alles passt.</p>
+              </div>
+            </li>
+            <li style="--i: 3">
+              <span class="zoll-glied" aria-hidden="true"></span>
+              <p class="zoll-zeit">nach 2 bis 3 Wochen</p>
+              <div class="zoll-txt">
+                <h3>Livegang und Betreuung</h3>
+                <p>Die Website geht online oder die Automatisierung startet. Auf Wunsch übernimmt Meoform Hosting, Updates und Anpassungen.</p>
+              </div>
+            </li>
+          </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ÜBER MICH ============ -->
+      <section class="sec" id="ueber-mich" aria-labelledby="ueber-h">
+        <div class="shell about">
+          <div class="about-l">
+            <h2 class="h2" id="ueber-h" data-lines="100">Sie arbeiten direkt mit mir, Eren Özkan</h2>
+            <p class="about-lead rv">
+              Ich studiere <span class="nb">IT-Sicherheit</span> an der
+              Ruhr-Universität Bochum und baue Websites und Automatisierungen,
+              die sicher laufen und im Alltag wirklich helfen.
+            </p>
+            <a href="tel:+4915775003568" class="pill outline rv"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg><span>Anrufen: +49 157 75003568</span></a>
+          </div>
+          <dl class="skills rv">
+            <div><dt>Websites</dt><dd>Selbst gebaut, kein Baukasten</dd></div>
+            <div><dt>Automatisierung</dt><dd>Posteingang, Termine, Berichte in Excel</dd></div>
+            <div><dt>Sicherheit</dt><dd>HTTPS, geschützte Formulare, Spamschutz</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ LEISTUNGEN ============ -->
+      <section class="sec" id="leistungen" aria-labelledby="leistungen-h">
+        <div class="shell">
+          <header class="sec-l">
+            <h2 class="h2" id="leistungen-h" data-lines="100">Was ich für Ihren Betrieb mache</h2>
+          </header>
+          <div class="leistungen">
+            <details class="leist rv" id="websites" open style="--d: 0ms">
+              <summary>
+                <h3>Websites</h3>
+                <span class="leist-d">Individuell gestaltet, online in 2 bis 3 Wochen.</span>
+                <span class="leist-p">ab 400&nbsp;€</span>
+                <span class="badge"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span>
+              </summary>
+              <div class="leist-body">
+                <div class="leist-ill anim" aria-hidden="true"><svg class="ill ill-web" viewBox="0 0 320 180" fill="none">
                   <rect class="w-frame" x="20" y="14" width="280" height="152" rx="10" />
                   <line class="w-bar" x1="20" y1="34" x2="300" y2="34" />
                   <circle class="w-dot" cx="34" cy="24" r="3" /><circle class="w-dot" cx="44" cy="24" r="3" /><circle class="w-dot" cx="54" cy="24" r="3" />
@@ -192,47 +413,21 @@
                     <circle cx="210" cy="142" r="4" />
                     <text x="220" y="146">Neue Anfrage</text>
                   </g>
-                </svg>
-              </div>
-              <header class="offer-head">
-                <p class="label">A</p>
-                <h3 class="heading-4">Websites</h3>
-                <p class="offer-terms">
-                  <span>ab 500&nbsp;€</span><span>online in 2 bis 3 Wochen</span>
-                </p>
-              </header>
-              <ul class="offer-list">
-                <li>
-                  <strong>Individuelles Design</strong>
-                  <span>Kein Baukasten. Ein Auftritt, der zu Ihrem Geschäft passt, auf Handy, Tablet und Desktop.</span>
-                </li>
-                <li>
-                  <strong>Bei Google gefunden</strong>
-                  <span>Saubere Technik, lokale Suchmaschinenoptimierung und Ihr Google-Unternehmensprofil.</span>
-                </li>
-                <li>
-                  <strong>Sicherheit als Basis</strong>
-                  <span>HTTPS, geschützte Formulare, Spamschutz, sichere Updates und Backups.</span>
-                </li>
-                <li>
-                  <strong>Schnell und mobil</strong>
-                  <span>Kurze Ladezeiten, denn Ihre Kunden suchen Sie auf dem Handy.</span>
-                </li>
-                <li>
-                  <strong>KI-Chat-Assistent</strong>
-                  <span>Beantwortet häufige Fragen zu Öffnungszeiten, Leistungen und Preisen rund um die Uhr.</span>
-                </li>
-                <li>
-                  <strong>Änderungen per Nachricht</strong>
-                  <span>Neue Texte oder Öffnungszeiten? Eine kurze E-Mail genügt.</span>
-                </li>
-              </ul>
-              <a href="#kontakt" class="link-arrow">Website anfragen</a>
-            </article>
-
-            <article class="offer offer-dark reveal" style="--d: 80ms" id="automatisierung">
-              <div class="offer-visual anim" aria-hidden="true">
-                <svg class="ill ill-auto" viewBox="0 0 320 180" fill="none">
+                </svg></div>
+                <div class="leist-txt">
+                  <ul class="feats"><li><strong>Individuelles Design</strong><span>Kein Baukasten. Ein Auftritt, der zu Ihrem Geschäft passt, auf Handy, Tablet und Desktop.</span></li><li><strong>Bei Google gefunden</strong><span>Saubere Technik, lokale Suchmaschinenoptimierung und Ihr Google-Unternehmensprofil.</span></li><li><strong>Sicherheit als Basis</strong><span>HTTPS, geschützte Formulare, Spamschutz, sichere Updates und Backups.</span></li><li><strong>Schnell und mobil</strong><span>Kurze Ladezeiten, denn Ihre Kunden suchen Sie auf dem Handy.</span></li><li><strong><span class="nb">KI-Chat-Assistent</span></strong><span>Beantwortet häufige Fragen zu Öffnungszeiten, Leistungen und Preisen rund um die Uhr.</span></li><li><strong>Änderungen per Nachricht</strong><span>Neue Texte oder Öffnungszeiten? Eine kurze <span class="nb">E-Mail</span> genügt.</span></li></ul>
+                  <a href="#kontakt" class="pill outline arrow" data-ask="Website"><span>Website anfragen</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a>
+                </div></div>
+            </details>
+            <details class="leist rv" id="automatisierung" style="--d: 80ms">
+              <summary>
+                <h3><span class="nb">KI-Automatisierung</span></h3>
+                <span class="leist-d">Nimmt Büroarbeit ab, wenn Sie das möchten.</span>
+                <span class="leist-p">individuell</span>
+                <span class="badge"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span>
+              </summary>
+              <div class="leist-body">
+                <div class="leist-ill leist-ill-ink anim" aria-hidden="true"><svg class="ill ill-auto" viewBox="0 0 320 180" fill="none">
                   <path class="a-path" d="M66 90 H160 H254" />
                   <path class="a-flow" d="M66 90 H160 H254" />
                   <g class="a-node a-n1">
@@ -252,589 +447,204 @@
                   <text class="a-lbl" x="66" y="146">E-Mail</text>
                   <text class="a-lbl" x="160" y="146">KI liest</text>
                   <text class="a-lbl" x="254" y="146">Tabelle</text>
-                </svg>
-              </div>
-              <header class="offer-head">
-                <p class="label">B</p>
-                <h3 class="heading-4">KI-Automatisierung</h3>
-                <p class="offer-terms">
-                  <span>Festpreis nach Erstgespräch</span><span>erste Module oft in wenigen Tagen</span>
-                </p>
-              </header>
-              <ol class="module-list">
-                <li class="module-tier label">Einstieg</li>
-                <li><span class="num">01</span><strong>Anfragen und Posteingang</strong><span>sortiert, fasst zusammen, schreibt Antwortentwürfe</span></li>
-                <li><span class="num">02</span><strong>Termine und Erinnerungen</strong><span>Onlinebuchung und Erinnerung am Vortag</span></li>
-                <li><span class="num">03</span><strong>Rechnungen und Belege</strong><span>ausgelesen, erfasst, offene Posten im Blick</span></li>
-                <li class="module-tier label">Aufbau</li>
-                <li><span class="num">04</span><strong>Excel und Berichte</strong><span>Wochenbericht jeden Montag im Postfach</span></li>
-                <li><span class="num">05</span><strong>Bewertungen und Social Media</strong><span>Bewertungsanfragen und Antwortvorschläge</span></li>
-                <li><span class="num">06</span><strong>Angebote vorbereiten</strong><span>aus Notiz oder Sprachnachricht zum Entwurf</span></li>
-                <li class="module-tier label">Premium</li>
-                <li><span class="num">07</span><strong>Chatbot für Website und WhatsApp</strong><span>antwortet sofort, bucht auf Wunsch Termine</span></li>
-                <li><span class="num">08</span><strong>Telefonassistent</strong><span>nimmt Anrufe an und schickt Ihnen eine Notiz</span></li>
-              </ol>
-              <ul class="trust">
-                <li>Server in der EU</li>
-                <li>AVV nach DSGVO</li>
-                <li>Mensch entscheidet, KI bereitet vor</li>
-                <li>Chatbots als KI gekennzeichnet</li>
-              </ul>
-              <div class="offer-links">
-                <a href="#kontakt" class="link-arrow">Automatisierung anfragen</a>
-                <a href="#demo" class="link-arrow link-muted">So sieht das aus</a>
-              </div>
-            </article>
-          </div>
-
-          <!-- Mini-Demo: Rechnung erfassen (Modul 03) -->
-          <div class="mini-demo reveal" id="mini-demo">
-            <div class="mini-head">
-              <p class="label">Mini-Demo <span>Modul 03 · Rechnungen und Belege</span></p>
-              <h3 class="heading-5">Eine Rechnung kommt per E-Mail.<br />Der Rest passiert von selbst.</h3>
-              <p class="mini-sub">Betrag, Nummer und Fälligkeit werden ausgelesen und landen in Ihrer Liste der offenen Posten. Eine Erinnerung vor dem Zahlungsziel ist gleich mit geplant.</p>
-              <div class="mini-actions">
-                <button class="btn btn-primary btn-sm" id="mini-run" type="button">Rechnung verarbeiten</button>
-                <span class="label mini-tag">Beispieldaten</span>
-              </div>
-              <p class="mini-status" id="mini-status" role="status"></p>
-            </div>
-            <div class="mini-stage">
-              <article class="mini-invoice" aria-label="Beispielrechnung">
-                <p class="mini-mail label">E-Mail · heute, 09:47</p>
-                <p class="mini-from"><span class="mf" data-f="0">Farbenhandel Krüger GmbH</span></p>
-                <p class="mini-no">Rechnung Nr. <span class="mf" data-f="1">2026-4471</span></p>
-                <dl class="mini-lines">
-                  <div><dt>Wandfarbe weiß, 10 l × 6</dt><dd>298,80 €</dd></div>
-                  <div><dt>Abdeckvlies, 50 m² × 3</dt><dd>89,70 €</dd></div>
-                  <div><dt>Malerkrepp 38 mm × 12</dt><dd>40,08 €</dd></div>
-                  <div class="mini-total"><dt>Gesamt</dt><dd><span class="mf" data-f="2">428,58 €</span></dd></div>
-                </dl>
-                <p class="mini-due">Zahlbar bis <span class="mf" data-f="3">17.11.2026</span></p>
-              </article>
-              <div class="mini-sheet" role="table" aria-label="Offene Posten">
-                <div class="mini-row mini-row-head" role="row">
-                  <span role="columnheader">Lieferant</span><span role="columnheader">Nr.</span><span role="columnheader">Betrag</span><span role="columnheader">Fällig</span>
-                </div>
-                <div class="mini-row" role="row">
-                  <span role="cell">Malerbedarf Hoff</span><span role="cell">0193</span><span role="cell">112,40 €</span><span role="cell">08.11.</span>
-                </div>
-                <div class="mini-row" role="row">
-                  <span role="cell">Gerüstbau Yildiz</span><span role="cell">A-771</span><span role="cell">1.240,00 €</span><span role="cell">21.11.</span>
-                </div>
-                <div class="mini-row mini-row-new" role="row" id="mini-new">
-                  <span role="cell" data-c="0"></span><span role="cell" data-c="1"></span><span role="cell" data-c="2"></span><span role="cell" data-c="3"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ TAGLINE ============ -->
-      <section class="tagline" aria-label="Unser Versprechen">
-        <div class="wrap">
-          <p class="heading-2 tagline-text" data-tagline>
-            Ihre Website arbeitet, wenn Ihr Laden geschlossen ist.<br />
-            Ihre Automatisierung, während Sie beim Kunden sind.
-          </p>
-        </div>
-      </section>
-
-      <!-- ============ 02 LIVE-DEMO ============ -->
-      <!-- ============ LIVE-DEMO: KI-POSTEINGANG (läuft beim Scrollen ab) ============ -->
-      <section
-        id="demo"
-        class="demo-scroll"
-        aria-label="Live-Demo: KI im Posteingang"
-      >
-        <div class="demo-sticky">
-          <div class="container demo-stage">
-            <div class="demo-story">
-              <p class="label">02 <span>Live-Demo</span></p>
-              <h2 class="heading-3">So arbeitet die KI in Ihrem Posteingang</h2>
-              <p class="demo-now" id="demo-now" aria-live="polite">
-                Nachrichten kommen an
-              </p>
-              <ol class="demo-steps" id="demo-steps">
-                <li>
-                  <span class="demo-step-num">01</span>
-                  <div>
-                    <strong>Nachrichten kommen an</strong>
-                    <p>E-Mails und Formular-Anfragen landen im Posteingang.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="demo-step-num">02</span>
-                  <div>
-                    <strong>Die KI liest mit</strong>
-                    <p>Name, Telefon, Ort und Wunsch werden erkannt.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="demo-step-num">03</span>
-                  <div>
-                    <strong>Einordnen &amp; zusammenfassen</strong>
-                    <p>
-                      Kategorie, Priorität und das Wichtigste in einem Satz.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <span class="demo-step-num">04</span>
-                  <div>
-                    <strong>Antwort vorbereiten</strong>
-                    <p>Ein Entwurf in Ihrem Ton, fertig zum Prüfen.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="demo-step-num">05</span>
-                  <div>
-                    <strong>Sie geben frei, der Rest läuft</strong>
-                    <p>
-                      Kunde anlegen, Termin vorschlagen, Posteingang sortieren.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-              <div class="demo-progress" aria-hidden="true">
-                <i id="demo-bar"></i>
-              </div>
-              <p class="demo-hint" id="demo-hint">
-                Jetzt selbst ausprobieren: Klicken Sie auf eine Nachricht.
-              </p>
-            </div>
-
-            <div class="demo-app">
-              <div class="demo-chrome">
-                <i></i><i></i><i></i>
-                <span>Posteingang · Malerbetrieb Schneider</span>
-                <span class="demo-label">Beispieldaten</span>
-              </div>
-              <div class="demo-body">
-                <ul
-                  class="demo-list"
-                  id="demo-list"
-                  aria-label="Beispiel-Nachrichten"
-                ></ul>
-
-                <div class="demo-panel" id="demo-panel" tabindex="0" role="region" aria-label="Nachrichtendetails">
-                  <div class="demo-content" id="demo-content">
-                    <div class="demo-block" id="demo-b-orig">
-                      <p class="demo-title">Originalnachricht</p>
-                      <p class="demo-meta" id="demo-meta"></p>
-                      <p class="demo-subject" id="demo-subject"></p>
-                      <div class="demo-textwrap">
-                        <p class="demo-text" id="demo-text"></p>
-                        <span
-                          class="demo-scan"
-                          id="demo-scan"
-                          aria-hidden="true"
-                        ></span>
-                      </div>
-                    </div>
-
-                    <div class="demo-block" id="demo-b-ai">
-                      <p class="demo-title">KI-Analyse</p>
-                      <div class="demo-chips" id="demo-chips"></div>
-                      <p class="demo-summary" id="demo-summary"></p>
-                      <dl class="demo-data" id="demo-data"></dl>
-                    </div>
-
-                    <div class="demo-block" id="demo-b-draft">
-                      <p class="demo-title">Antwortentwurf</p>
-                      <p class="demo-draft" id="demo-draft"></p>
-                      <div class="demo-send">
-                        <button
-                          type="button"
-                          class="btn btn-primary btn-sm"
-                          id="demo-send"
-                        >
-                          Freigeben &amp; senden
-                        </button>
-                        <span
-                          class="demo-status"
-                          id="demo-status"
-                          role="status"
-                        ></span>
-                      </div>
-                    </div>
-
-                    <div class="demo-block" id="demo-b-done">
-                      <p class="demo-title">Automatisch erledigt</p>
-                      <ul class="check-list demo-done" id="demo-done"></ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="demo-foot">
-          Alle Namen, Nachrichten und Daten in dieser Demo sind frei erfunden.
-          Es werden keine Daten gesendet oder gespeichert.
-        </p>
-      </section>
-
-
-      <!-- ============ 03 ARBEITEN ============ -->
-      <section class="section" id="arbeiten" aria-labelledby="arbeiten-h">
-        <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">03 <span>Arbeiten</span></p>
-            <h2 class="heading-2" id="arbeiten-h">Ausgewählte Projekte</h2>
-          </header>
-
-          <!--
-            Neues Projekt hinzufügen: ein <article class="work reveal" data-category="…"> in .work-grid kopieren.
-            Kategorien: handwerk | kosmetik | task-management
-            Neue Kategorie: einen weiteren Button mit data-filter="…" ergänzen, die Zahl füllt sich automatisch.
-          -->
-          <div class="work-filter reveal" role="group" aria-label="Projekte nach Branche filtern">
-            <button type="button" class="chip" data-filter="alle" aria-pressed="true">Alle <span class="chip-count"></span></button>
-            <button type="button" class="chip" data-filter="handwerk" aria-pressed="false">Handwerk <span class="chip-count"></span></button>
-            <button type="button" class="chip" data-filter="kosmetik" aria-pressed="false">Kosmetik <span class="chip-count"></span></button>
-            <button type="button" class="chip" data-filter="task-management" aria-pressed="false">Task-Management <span class="chip-count"></span></button>
-          </div>
-          <p class="visually-hidden" id="work-status" role="status"></p>
-
-          <div class="work-grid">
-            <article class="work reveal" data-category="kosmetik">
-              <a href="referenzen/sorella.html">
-                <div class="work-img">
-                  <img src="img/work/sorella-1400.webp" srcset="img/work/sorella-800.webp 800w, img/work/sorella-1400.webp 1400w" sizes="(min-width: 960px) 45vw, 92vw" alt="Website Sorella Kosmetik auf Laptop und Smartphone" width="1400" height="794" loading="lazy" />
-                </div>
-                <p class="label">Kosmetikstudio <span>Eigenprojekt</span></p>
-                <h3 class="heading-5">Sorella Kosmetik</h3>
-                <p class="work-desc">Mehrseitige Website mit Onlineterminbuchung und filterbarer Preisliste.</p>
-                <span class="link-arrow">Fallstudie ansehen</span>
-              </a>
-            </article>
-            <article class="work reveal" data-category="handwerk" style="--d: 80ms">
-              <a href="referenzen/voltwerk.html">
-                <div class="work-img">
-                  <img src="img/work/voltwerk-1400.webp" srcset="img/work/voltwerk-800.webp 800w, img/work/voltwerk-1400.webp 1400w" sizes="(min-width: 960px) 45vw, 92vw" alt="Website Voltwerk mit dunklem Design und Energiefluss-Grafik" width="1400" height="933" loading="lazy" />
-                </div>
-                <p class="label">Elektrobetrieb <span>Eigenprojekt</span></p>
-                <h3 class="heading-5">Voltwerk Elektro und Solar</h3>
-                <p class="work-desc">Solarrechner für mehr Anfragen und eine Bewerbung in 60 Sekunden.</p>
-                <span class="link-arrow">Fallstudie ansehen</span>
-              </a>
-            </article>
-            <article class="work reveal" data-category="handwerk">
-              <a href="referenzen/lindner-holzwerk.html">
-                <div class="work-img">
-                  <img src="img/work/holzwerk-1400.webp" srcset="img/work/holzwerk-800.webp 800w, img/work/holzwerk-1400.webp 1400w" sizes="(min-width: 960px) 45vw, 92vw" alt="Website Lindner Holzwerk mit Holzmaserung und großer Serifenschrift" width="1400" height="933" loading="lazy" />
-                </div>
-                <p class="label">Schreinerei <span>Eigenprojekt</span></p>
-                <h3 class="heading-5">Lindner Holzwerk</h3>
-                <p class="work-desc">Zeigt Qualität auf den ersten Blick. Anfrage in 30 Sekunden.</p>
-                <span class="link-arrow">Fallstudie ansehen</span>
-              </a>
-            </article>
-            <article class="work reveal" data-category="task-management" style="--d: 80ms">
-              <a href="referenzen/join.html">
-                <div class="work-img">
-                  <img src="img/work/join-1400.webp" srcset="img/work/join-800.webp 800w, img/work/join-1400.webp 1400w" sizes="(min-width: 960px) 45vw, 92vw" alt="Kanban-Board der Web-App Join" width="1400" height="793" loading="lazy" />
-                </div>
-                <p class="label">Task-Management <span>Eigenprojekt</span></p>
-                <h3 class="heading-5">Join</h3>
-                <p class="work-desc">Aufgabenverwaltung mit Kanban-Board, damit Teams strukturiert arbeiten.</p>
-                <span class="link-arrow">Fallstudie ansehen</span>
-              </a>
-            </article>
-          </div>
-          <p class="footnote reveal">
-            Eigenprojekte sind Arbeiten von Meoform für fiktive Unternehmen, keine Kundenaufträge.
-          </p>
-        </div>
-      </section>
-
-      <!-- ============ 04 ÜBER MEOFORM ============ -->
-      <section class="section section-alt" id="ueber-mich" aria-labelledby="ueber-h">
-        <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">04 <span>Über Meoform</span></p>
-            <h2 class="heading-2" id="ueber-h">Persönlich, sicher, planbar.</h2>
-          </header>
-          <div class="about">
-            <div class="about-body">
-              <p class="about-lead heading-5 reveal">
-                Hinter Meoform stehe ich, Eren Özkan. Ich studiere IT-Sicherheit
-                an der Ruhr-Universität Bochum und baue Websites und
-                Automatisierungen, die sicher laufen und im Alltag wirklich helfen.
-              </p>
-              <div class="skills reveal" style="--d: 80ms" aria-label="Kompetenzen">
-                <div class="skill-group sg-web">
-                  <p class="label">Web</p>
-                  <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li></ul>
-                </div>
-                <div class="skill-group sg-auto">
-                  <p class="label">Automatisierung</p>
-                  <ul><li>Python</li><li>KI-Workflows</li><li>Excel und Berichte</li></ul>
-                </div>
-                <div class="skill-group sg-sec">
-                  <p class="label">Sicherheit</p>
-                  <ul><li>Websicherheit</li><li>Sichere Entwicklung</li><li>HTTPS und Formularschutz</li></ul>
-                </div>
-              </div>
-              <dl class="about-facts reveal" style="--d: 120ms">
-                <div>
-                  <dt class="label">Ansprechpartner</dt>
-                  <dd>Von der ersten Idee bis zum Livegang dieselbe Person. Antwort innerhalb von 24 Stunden.</dd>
-                </div>
-                <div>
-                  <dt class="label">Preise</dt>
-                  <dd>Ein verbindliches Festpreisangebot vor Projektbeginn. Keine versteckten Kosten.</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ 05 PREISE ============ -->
-      <section class="section" id="preise" aria-labelledby="preise-h">
-        <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">05 <span>Preise</span></p>
-            <div>
-              <h2 class="heading-2" id="preise-h">Klare Pakete.<br />Verbindlicher Festpreis.</h2>
-              <p class="sec-sub">
-                Einstiegspreise zur Orientierung. Das verbindliche Angebot
-                erhalten Sie nach dem kostenlosen Erstgespräch.
-              </p>
-            </div>
-          </header>
-
-          <div class="plans">
-            <article class="plan reveal">
-              <h3 class="title-1">Start</h3>
-              <p class="plan-price"><span>ab</span> 500&nbsp;€</p>
-              <p class="plan-desc">Der Einstieg für kleine Läden.</p>
-              <ul class="ticks">
-                <li>Website auf einer Seite</li>
-                <li>Optimiert für Handy und Tablet</li>
-                <li>Kontaktformular und Karte</li>
-                <li>Sicherheitsgrundpaket</li>
-                <li>2 Korrekturschleifen</li>
-                <li>3 Monate Betreuung inklusive, danach 39&nbsp;€ im Monat</li>
-              </ul>
-              <a href="#kontakt" class="btn btn-secondary btn-block">Start anfragen</a>
-            </article>
-
-            <article class="plan plan-featured reveal" style="--d: 60ms">
-              <p class="plan-badge">Empfohlen</p>
-              <h3 class="title-1">Business</h3>
-              <p class="plan-price"><span>ab</span> 1.200&nbsp;€</p>
-              <p class="plan-desc">Für Unternehmen, die online überzeugen wollen.</p>
-              <ul class="ticks">
-                <li>Bis zu 5 Seiten</li>
-                <li>Hochwertiges, individuelles Design</li>
-                <li>Verkaufspsychologische Struktur</li>
-                <li>Optimiert für die Google-Suche</li>
-                <li>Einrichtung Google-Unternehmensprofil</li>
-                <li>Erweitertes Sicherheitspaket</li>
-                <li>Änderungen per E-Mail</li>
-                <li>3 Korrekturschleifen</li>
-                <li>3 Monate Betreuung inklusive, danach 39&nbsp;€ im Monat</li>
-              </ul>
-              <a href="#kontakt" class="btn btn-primary btn-block">Business anfragen</a>
-            </article>
-
-            <article class="plan reveal" style="--d: 120ms">
-              <h3 class="title-1">Premium</h3>
-              <p class="plan-price"><span>ab</span> 2.500&nbsp;€</p>
-              <p class="plan-desc">Für Marken mit höchstem Anspruch.</p>
-              <ul class="ticks">
-                <li>Mehr als 5 Seiten, individuell geplant</li>
-                <li>Durchdachtes Markenerlebnis</li>
-                <li>KI-Automatisierung und KI-Chat-Assistent</li>
-                <li>Erweiterte Google-Optimierung</li>
-                <li>Individuelles Sicherheitskonzept</li>
-                <li>Persönliche Betreuung inklusive</li>
-              </ul>
-              <a href="#kontakt" class="btn btn-secondary btn-block">Premium anfragen</a>
-            </article>
-          </div>
-
-          <div class="addons">
-            <div class="addon reveal">
-              <p class="label">Sie haben schon eine Website?</p>
-              <h3 class="title-1">Website-Sicherheitscheck <span class="addon-price">149&nbsp;€</span></h3>
-              <p>Prüfung von HTTPS, Sicherheitseinstellungen, Formularen, Datenschutz und Aktualität, mit verständlichem Bericht und konkreten Empfehlungen.</p>
-              <a href="#kontakt" class="link-arrow">Check anfragen</a>
-            </div>
-            <div class="addon reveal" style="--d: 60ms">
-              <p class="label">Für Firmen</p>
-              <h3 class="title-1">KI-Automatisierung <span class="addon-price">individuell</span></h3>
-              <p>Festpreis für die Einrichtung Ihrer Module nach dem Erstgespräch. Laufende Kosten, etwa für KI-Dienste, sehen Sie vorab im Angebot.</p>
-              <a href="#kontakt" class="link-arrow">Automatisierung anfragen</a>
-            </div>
-          </div>
-
-          <p class="footnote">Alle Preise sind Endpreise. Gemäß §&nbsp;19&nbsp;UStG wird keine Umsatzsteuer berechnet.</p>
-        </div>
-      </section>
-
-      <!-- ============ 06 ABLAUF ============ -->
-      <section class="section section-alt" id="ablauf" aria-labelledby="ablauf-h">
-        <div class="wrap">
-          <header class="sec-head reveal">
-            <p class="label">06 <span>Ablauf</span></p>
-            <h2 class="heading-2" id="ablauf-h">In vier Schritten<br />zum Ergebnis.</h2>
-          </header>
-          <ol class="steps" id="steps">
-            <li style="--i: 0">
-              <p class="step-meta"><span class="step-dot" aria-hidden="true"></span><span class="num">01</span><span class="label">Tag 1</span></p>
-              <span class="step-ico" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none"><path class="ic" d="M9 11h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H21l-8 7v-7H9a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4z" /><circle class="tdot" cx="17" cy="22" r="2.2" /><circle class="tdot" cx="24" cy="22" r="2.2" /><circle class="tdot" cx="31" cy="22" r="2.2" /></svg>
-              </span>
-              <h3 class="title-1">Erstgespräch</h3>
-              <p>Kostenlos und unverbindlich. Wir besprechen Ziele, Abläufe und Wünsche, telefonisch oder per Video.</p>
-            </li>
-            <li style="--i: 1">
-              <p class="step-meta"><span class="step-dot" aria-hidden="true"></span><span class="num">02</span><span class="label">3 bis 5 Tage</span></p>
-              <span class="step-ico" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none"><path class="ic" d="M11 5h18l8 8v30H11z M29 5v8h8" /><line class="dl" x1="16" y1="20" x2="32" y2="20" /><line class="dl" x1="16" y1="26" x2="29" y2="26" /><line class="dl" x1="16" y1="32" x2="24" y2="32" /><g class="stamp"><circle cx="34" cy="36" r="8" /><path d="M30.5 36l2.5 2.5 4.5-5" /></g></svg>
-              </span>
-              <h3 class="title-1">Konzept und Angebot</h3>
-              <p>Sie erhalten ein Designkonzept oder einen Automatisierungsplan mit verbindlichem Festpreis. Erst dann geht es los.</p>
-            </li>
-            <li style="--i: 2">
-              <p class="step-meta"><span class="step-dot" aria-hidden="true"></span><span class="num">03</span><span class="label">1 bis 2 Wochen</span></p>
-              <span class="step-ico" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none"><rect class="ic" x="4" y="8" width="40" height="32" rx="5" /><line class="ic" x1="4" y1="16" x2="44" y2="16" /><path class="code code-l" d="M18 23l-5 5 5 5" /><path class="code code-r" d="M30 23l5 5-5 5" /><line class="caret" x1="24" y1="22" x2="24" y2="34" /></svg>
-              </span>
-              <h3 class="title-1">Umsetzung</h3>
-              <p>Ihre Website entsteht oder Ihre Automatisierung wird mit echten Beispielen getestet. Sie geben Feedback, bis alles passt.</p>
-            </li>
-            <li style="--i: 3">
-              <p class="step-meta"><span class="step-dot" aria-hidden="true"></span><span class="num">04</span><span class="label">nach 2 bis 3 Wochen</span></p>
-              <span class="step-ico" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none"><rect class="sw" x="5" y="15" width="38" height="18" rx="9" /><circle class="ring" cx="34" cy="24" r="6" /><circle class="knob" cx="14" cy="24" r="6" /></svg>
-              </span>
-              <h3 class="title-1">Livegang und Betreuung</h3>
-              <p>Die Website geht online oder die Automatisierung startet. Auf Wunsch übernimmt Meoform Hosting, Updates und Anpassungen.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ============ 07 FAQ ============ -->
-      <section class="section" id="faq" aria-labelledby="faq-h">
-        <div class="wrap faq-layout">
-          <header class="sec-head sec-head-stack reveal">
-            <p class="label">07 <span>FAQ</span></p>
-            <h2 class="heading-2" id="faq-h">Häufige Fragen</h2>
-            <p class="sec-sub">Ihre Frage fehlt? <a href="#kontakt">Schreiben Sie mir.</a></p>
-          </header>
-          <div class="faq reveal">
-            <details>
-              <summary>Was kostet eine Website?</summary>
-              <p>Eine Website auf einer Seite gibt es ab 500&nbsp;€, mehrseitige Websites ab 1.200&nbsp;€, individuelle Projekte für Marken ab 2.500&nbsp;€. Nach dem Erstgespräch bekommen Sie ein verbindliches Festpreisangebot.</p>
+                </svg></div>
+                <div class="leist-txt">
+                  <div class="mods"><div><p class="small mods-h">Einstieg</p><ul><li><span class="num">01</span><strong>Anfragen und Posteingang</strong><span>sortiert, fasst zusammen, schreibt Antwortentwürfe</span></li><li><span class="num">02</span><strong>Termine und Erinnerungen</strong><span>Onlinebuchung und Erinnerung am Vortag</span></li></ul></div><div><p class="small mods-h">Aufbau</p><ul><li><span class="num">03</span><strong>Excel und Berichte</strong><span>Wochenbericht jeden Montag im Postfach</span></li><li><span class="num">04</span><strong>Bewertungen und Social Media</strong><span>Bewertungsanfragen und Antwortvorschläge</span></li><li><span class="num">05</span><strong>Angebote vorbereiten</strong><span>aus Notiz oder Sprachnachricht zum Entwurf</span></li></ul></div><div><p class="small mods-h">Premium</p><ul><li><span class="num">06</span><strong>Chatbot für Website und WhatsApp</strong><span>antwortet sofort, bucht auf Wunsch Termine</span></li><li><span class="num">07</span><strong>Telefonassistent</strong><span>nimmt Anrufe an und schickt Ihnen eine Notiz</span></li></ul></div></div>
+                  <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Server in der EU</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>AVV nach DSGVO</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Mensch entscheidet, KI bereitet vor</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>Chatbots als KI gekennzeichnet</span></li></ul>
+                  <p class="small leist-note">Festpreis für die Einrichtung nach dem Erstgespräch. Laufende Kosten, etwa für KI-Dienste, sehen Sie vorab im Angebot.</p>
+                  <div class="row"><a href="#kontakt" class="pill outline arrow" data-ask="KI-Automatisierung"><span>Automatisierung anfragen</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a><a href="#ki" class="textlink">Demo ansehen</a></div>
+                </div></div>
             </details>
-            <details>
-              <summary>Wie lange dauert es?</summary>
+            <details class="leist rv" id="sicherheitscheck" style="--d: 160ms">
+              <summary>
+                <h3>Sicherheitscheck</h3>
+                <span class="leist-d">Für Websites, die es schon gibt.</span>
+                <span class="leist-p">149&nbsp;€</span>
+                <span class="badge"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span>
+              </summary>
+              <div class="leist-body">
+                <div class="leist-txt leist-wide">
+                  <p>Prüfung von HTTPS, Sicherheitseinstellungen, Formularen, Datenschutz und Aktualität. Sie bekommen einen verständlichen Bericht mit konkreten Empfehlungen.</p>
+                  <a href="#kontakt" class="pill outline arrow" data-ask="Website-Sicherheitscheck"><span>Check anfragen</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a>
+                </div></div>
+            </details>
+            <details class="leist rv" id="betreuung" style="--d: 240ms">
+              <summary>
+                <h3>Betreuung</h3>
+                <span class="leist-d">Updates, Backups und kleine Änderungen.</span>
+                <span class="leist-p">39&nbsp;€ im Monat</span>
+                <span class="badge"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span>
+              </summary>
+              <div class="leist-body">
+                <div class="leist-txt leist-wide">
+                  <p>Bei Start und Business sind die ersten 3 Monate inklusive. Danach kümmere ich mich für 39&nbsp;€ im Monat um Updates, Backups und Anpassungen. Neue Texte oder Bilder schicken Sie per <span class="nb">E-Mail</span>.</p>
+                  <a href="#kontakt" class="pill outline arrow" data-ask="Betreuung"><span>Betreuung anfragen</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-right" /></svg></span></a>
+                </div></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="sec" id="faq" aria-labelledby="faq-h">
+        <div class="shell faq-in">
+          <header class="faq-l">
+            <h2 class="h2" id="faq-h" data-lines="100">Häufige Fragen</h2>
+            <p class="sub">Ihre Frage fehlt? <a href="#kontakt">Schreiben Sie mir.</a></p>
+          </header>
+          <div class="faq">
+            <details class="fr">
+              <summary><span>Was kostet eine Website?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
+              <p>Eine Website auf einer Seite gibt es ab 400&nbsp;€, mehrseitige Websites ab 1.000&nbsp;€, individuelle Projekte für Marken ab 2.000&nbsp;€. Nach dem Erstgespräch bekommen Sie ein verbindliches Festpreisangebot.</p>
+            </details>
+            <details class="fr">
+              <summary><span>Wir haben genug Arbeit. Wozu eine Website?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
+              <p>Dann geht es nicht um mehr Anfragen, sondern um passende. Auf der Website sehen Interessenten vorab, was Sie machen, wo Sie arbeiten und was nicht zu Ihrem Angebot gehört. Und Bewerber finden Sie dort auch.</p>
+            </details>
+            <details class="fr">
+              <summary><span>Mit wem arbeite ich zusammen?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
+              <p>Mit mir, Eren Özkan. Ich studiere <span class="nb">IT-Sicherheit</span> an der Ruhr-Universität Bochum und bin von der ersten Idee bis zum Livegang Ihr einziger Ansprechpartner. Im kostenlosen Erstgespräch lernen Sie mich kennen, bevor Sie etwas zusagen.</p>
+            </details>
+            <details class="fr">
+              <summary><span>Wie lange dauert es?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
               <p>In der Regel 2 bis 3 Wochen, abhängig davon, wie schnell Texte und Fotos vorliegen. Eine Automatisierung ist oft in wenigen Tagen eingerichtet.</p>
             </details>
-            <details>
-              <summary>Was bringt mir ein KI-Assistent?</summary>
-              <p>Er beantwortet häufige Kundenfragen automatisch, auch nachts und am Wochenende, auf Basis Ihrer Informationen. Termine buchen kann er mit Modul 02, per WhatsApp erreichbar ist er mit Modul 07.</p>
+            <details class="fr">
+              <summary><span>Was muss ich liefern?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
+              <p>Ihr Logo, falls vorhanden, Fotos und Infos zu Ihrem Angebot. Bei Texten helfe ich gern.</p>
             </details>
-            <details>
-              <summary>Was kann automatisiert werden?</summary>
-              <p>Alles, was regelmäßig gleich abläuft: Anfragen sortieren und beantworten, Termine, Rechnungen, Berichte in Excel, Bewertungen, Angebote bis hin zu Chatbot und Telefonassistent. Im Erstgespräch finden wir heraus, wo bei Ihnen am meisten Zeit verloren geht.</p>
+            <details class="fr">
+              <summary><span>Wie werden Inhalte geändert?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
+              <p>Schicken Sie neue Texte, Bilder oder Öffnungszeiten einfach per <span class="nb">E-Mail</span>. Ich setze die Änderung zügig um, technische Kenntnisse brauchen Sie nicht.</p>
             </details>
-            <details>
-              <summary>Sind meine Kundendaten bei KI sicher?</summary>
-              <p>Ja. Die Verarbeitung läuft auf Servern in der EU, Sie erhalten einen Vertrag zur Auftragsverarbeitung (AVV) und es werden nur die nötigen Daten verarbeitet. Wichtige Schritte wie das Versenden einer Antwort geben Sie selbst frei.</p>
-            </details>
-            <details>
-              <summary>Wie sicher ist meine Website?</summary>
+            <details class="fr">
+              <summary><span>Wie sicher ist meine Website?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
               <p>Jede Website bekommt HTTPS, geschützte Formulare und Spamschutz. Mit dem Betreuungspaket kümmere ich mich zusätzlich um Updates und Backups.</p>
             </details>
-            <details>
-              <summary>Wie werden Inhalte geändert?</summary>
-              <p>Schicken Sie neue Texte, Bilder oder Öffnungszeiten einfach per E-Mail. Ich setze die Änderung zügig um, technische Kenntnisse brauchen Sie nicht.</p>
+            <details class="fr">
+              <summary><span>Was kann automatisiert werden?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
+              <p>Alles, was regelmäßig gleich abläuft: Anfragen sortieren und beantworten, Termine, Berichte in Excel, Bewertungen, Angebote bis hin zu Chatbot und Telefonassistent. Im Erstgespräch finden wir heraus, wo bei Ihnen am meisten Zeit verloren geht.</p>
             </details>
-            <details>
-              <summary>Was muss ich liefern?</summary>
-              <p>Ihr Logo, falls vorhanden, Fotos und Infos zu Ihrem Angebot. Bei Texten helfe ich gern.</p>
+            <details class="fr">
+              <summary><span>Was bringt mir ein <span class="nb">KI-Assistent</span>?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
+              <p>Er beantwortet häufige Kundenfragen automatisch, auch nachts und am Wochenende, auf Basis Ihrer Informationen. Termine buchen kann er mit Modul 02, per WhatsApp erreichbar ist er mit Modul 06.</p>
+            </details>
+            <details class="fr">
+              <summary><span>Sind meine Kundendaten bei KI sicher?</span><span class="fr-ic" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down" /></svg></span></summary>
+              <p>Ja. Die Verarbeitung läuft auf Servern in der EU, Sie erhalten einen Vertrag zur Auftragsverarbeitung (AVV) und es werden nur die nötigen Daten verarbeitet. Wichtige Schritte wie das Versenden einer Antwort geben Sie selbst frei.</p>
             </details>
           </div>
         </div>
       </section>
 
-      <!-- ============ 08 KONTAKT ============ -->
-      <section class="section section-ink" id="kontakt" aria-labelledby="kontakt-h">
-        <div class="wrap contact">
-          <div class="contact-text reveal">
-            <p class="label">08 <span>Kontakt</span></p>
-            <h2 class="heading-2" id="kontakt-h">Lassen Sie uns über Ihr Projekt sprechen.</h2>
-            <p class="sec-sub">
-              Ob neue Website oder KI-Automatisierung: Das Erstgespräch ist
-              kostenlos und unverbindlich. Ich antworte innerhalb von 24 Stunden.
-            </p>
-            <dl class="contact-list">
-              <div><dt class="label">Telefon</dt><dd><a href="tel:+4915775003568">+49 157 75003568</a></dd></div>
-              <div><dt class="label">E-Mail</dt><dd><a href="mailto:info@meoform.de">info@meoform.de</a></dd></div>
-              <div><dt class="label">Ansprechpartner</dt><dd>Eren Özkan</dd></div>
-            </dl>
+      <!-- ============ KONTAKT ============ -->
+      <section class="kontakt on-ink" id="kontakt" aria-labelledby="kontakt-h">
+        <div class="shell kontakt-in">
+          <div class="kontakt-l">
+            <h2 class="h2" id="kontakt-h" data-lines="100">Lassen Sie uns über Ihr Projekt sprechen.</h2>
+            <p class="sub rv">Das Erstgespräch ist kostenlos und unverbindlich. Ich antworte innerhalb von 24 Stunden.</p>
+            <ul class="kontakt-w rv">
+              <li><a href="tel:+4915775003568"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-phone" /></svg></span>+49 157 75003568</a></li>
+              <li><a href="mailto:info@meoform.de"><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-mail" /></svg></span>info@meoform.de</a></li>
+            </ul>
           </div>
+          <div class="sheet rv" style="--y: 32px">
+            <div class="sheet-head"><h3>Kostenloses Erstgespräch</h3></div>
+            <div data-home>
+              <form class="contact-form" action="kontakt.php" method="post">
+                <p class="form-alert" id="form-alert" role="alert" hidden>
+                  Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal oder rufen Sie an:
+                  <a href="tel:+4915775003568">+49 157 75003568</a>.
+                </p>
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-err" />
+                  <p class="field-err" id="name-err"></p>
+                </div>
+                <div class="field">
+                  <label for="email"><span class="nb">E-Mail</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-err" />
+                  <p class="field-err" id="email-err"></p>
+                </div>
+                <div class="field">
+                  <label for="telefon">Telefon <span class="optional">optional</span></label>
+                  <input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="50" />
+                </div>
+                <div class="field">
+                  <label for="nachricht">Worum geht es?</label>
+                  <textarea id="nachricht" name="nachricht" rows="4" maxlength="5000" required aria-describedby="nachricht-err"></textarea>
+                  <p class="field-err" id="nachricht-err"></p>
+                </div>
 
-          <form class="contact-form reveal" style="--d: 80ms" action="kontakt.php" method="post">
-            <div class="field">
-              <label for="name">Name <span aria-hidden="true">*</span></label>
-              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err" />
-              <p class="field-err" id="name-err"></p>
-            </div>
-            <div class="field">
-              <label for="email">E-Mail <span aria-hidden="true">*</span></label>
-              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err" />
-              <p class="field-err" id="email-err"></p>
-            </div>
-            <div class="field">
-              <label for="telefon">Telefon <span class="optional">optional</span></label>
-              <input id="telefon" name="telefon" type="tel" autocomplete="tel" />
-            </div>
-            <div class="field">
-              <label for="nachricht">Worum geht es? <span aria-hidden="true">*</span></label>
-              <textarea id="nachricht" name="nachricht" rows="5" required aria-describedby="nachricht-err"></textarea>
-              <p class="field-err" id="nachricht-err"></p>
-            </div>
+                <!-- Honeypot gegen Spam-Bots: für Menschen unsichtbar -->
+                <div class="hp" aria-hidden="true">
+                  <label for="website">Website</label>
+                  <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
 
-            <!-- Honeypot gegen Spam-Bots: für Menschen unsichtbar -->
-            <div class="hp" aria-hidden="true">
-              <label for="website">Website</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                <button type="submit" class="pill dark arrow"><span data-label>Anfrage senden</span><span class="badge"><svg class="i" aria-hidden="true"><use href="#i-up" /></svg></span></button>
+                <p class="form-note">
+                  Ihre Angaben werden nur zur Bearbeitung Ihrer Anfrage verwendet.
+                  Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+                </p>
+              </form>
             </div>
-
-            <p class="form-note">
-              Ihre Angaben werden nur zur Bearbeitung Ihrer Anfrage verwendet.
-              Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
-            </p>
-            <button type="submit" class="btn btn-light btn-block">Anfrage senden</button>
-          </form>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <img src="img/logo/meo-logo.svg" alt="Meoform" width="66" height="24" />
+    <footer class="site-footer on-ink">
+      <div class="shell foot-in">
+        <img src="img/logo/meo-logo-weiss.svg" alt="Meoform" width="87" height="32" />
         <nav aria-label="Rechtliches">
-          <ul>
+          <ul class="foot-links">
+            <li><a href="#kontakt">Kontakt</a></li>
             <li><a href="impressum.html">Impressum</a></li>
             <li><a href="datenschutz.html">Datenschutz</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
           </ul>
         </nav>
-        <p class="copyright">© <span id="year">2026</span> Meoform · Muhammed Eren Özkan</p>
+        <p class="foot-legal">© <span id="year">2026</span> Meoform · Muhammed Eren Özkan, Hamm</p>
       </div>
+      <p class="wordmark" aria-hidden="true">meoform</p>
     </footer>
 
-    <script src="driftwave.js?v=1"></script>
-    <script src="home.js?v=6"></script>
+    <dialog class="menu on-ink" id="menu" aria-label="Menü" data-lenis-prevent>
+      <div class="shell menu-top">
+        <img src="img/logo/meo-logo-weiss.svg" alt="Meoform" width="76" height="28" />
+        <button type="button" class="menu-close" data-close><svg class="i" aria-hidden="true"><use href="#i-x" /></svg>Schließen</button>
+      </div>
+      <nav class="shell menu-nav" aria-label="Menü">
+        <ul>
+          <li style="--n: 0"><a href="#arbeiten">Beispiel</a></li>
+          <li style="--n: 1"><a href="#ki">KI-Demo</a></li>
+          <li style="--n: 2"><a href="#preise">Preise</a></li>
+          <li style="--n: 3"><a href="#ablauf">Ablauf</a></li>
+          <li style="--n: 4"><a href="#ueber-mich">Über mich</a></li>
+          <li style="--n: 5"><a href="#leistungen">Leistungen</a></li>
+          <li style="--n: 6"><a href="#faq">Fragen</a></li>
+          <li style="--n: 7"><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="shell menu-end">
+        <p>Eren Özkan, Hamm</p>
+        <a href="tel:+4915775003568">+49 157 75003568</a>
+      </div>
+    </dialog>
+
+    <dialog class="ask" id="anfrage" aria-labelledby="anfrage-h" data-lenis-prevent>
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="anfrage-h">Kostenloses Erstgespräch</h2>
+          <p class="small form-note">Unverbindlich. Antwort innerhalb von 24 Stunden.</p>
+        </div>
+        <button type="button" class="sheet-close" data-close aria-label="Schließen"><svg class="i" aria-hidden="true"><use href="#i-x" /></svg></button>
+        <div data-slot></div>
+      </div>
+    </dialog>
+
+    <script src="vendor/lenis.min.js"></script>
+    <script src="meo.js?v=3"></script>
+    <script src="home.js?v=11"></script>
   </body>
 </html>

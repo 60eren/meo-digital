@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Möbelmontage Holtmar · Eigenprojekt von Meoform</title>
+<meta name="description" content="Möbelmontage Holtmar baut Küchen und Möbel in Ahornbrück und Umgebung auf. Anfrage mit Foto senden oder anrufen: 0171 3920047.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Möbelmontage Holtmar · Eigenprojekt von Meoform">
+<meta property="og:description" content="Möbelmontage Holtmar baut Küchen und Möbel in Ahornbrück und Umgebung auf. Anfrage mit Foto senden oder anrufen: 0171 3920047.">
+<meta property="og:image" content="https://meoform.de/holtmar/vorschaubild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fertig aufgebaute Küche mit Kochinsel am Abend.">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* Möbelmontage Holtmar. Zuerst für 390 px, dann breiter. */
+@font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+
+:root{
+  color-scheme:light;
+  /* Grundfarben */
+  --bg:#F7F4ED;--surface:#FFFFFF;--soft:#EADFC9;--text:#171614;--muted:#5C574E;--mark:#B23A12;
+  /* abgeleitet: Schattenseite der Birke, Linie */
+  --soft-dark:#D8C8A7;--line:#8C8473;
+  --s50:4px;--s75:8px;--s100:12px;--s200:16px;--s300:24px;--s400:32px;--s500:40px;--s600:48px;--s700:64px;--s800:80px;
+  --r:4px;--r-bar:8px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{font-family:"Manrope",system-ui,sans-serif;font-size:1rem;line-height:1.5rem;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+ul{list-style:none}
+svg{display:block}
+h1{text-wrap:balance}
+p{text-wrap:pretty}
+.icon{width:20px;height:20px;fill:currentColor;flex:none}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--s200)}
+
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.hint :focus-visible{outline-color:var(--soft)}
+.skip{position:absolute;left:var(--s200);top:-80px;z-index:10;display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s200);background:var(--text);color:var(--bg);border-radius:var(--r)}
+.skip:focus{top:var(--s75)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:var(--s75) var(--s300);border:2px solid var(--text);border-radius:var(--r);background:var(--text);color:var(--bg);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),transform .2s var(--ease)}
+.btn:hover{background:var(--bg);color:var(--text)}
+.btn:active,.pick a:active{transform:scale(.98)}
+.btn[aria-disabled=true]{opacity:.6;cursor:progress}
+.btn-lg{min-height:56px;font-size:1.125rem;line-height:1.75rem}
+.tel{display:inline-flex;align-items:center;gap:var(--s75);min-height:44px;font-weight:600;text-decoration:none}
+.tel span{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.tel:hover span{text-decoration-color:currentColor}
+
+/* Hinweis und Header */
+.hint{background:var(--text);color:var(--bg);font-size:.75rem;line-height:1rem;text-align:center;padding:var(--s75) var(--s200)}
+.head{position:sticky;top:var(--s75);z-index:5;padding:var(--s75) var(--s75) 0}
+.bar{display:flex;align-items:center;gap:var(--s50);max-width:1200px;margin-inline:auto;padding:var(--s50) var(--s50) var(--s50) var(--s200);background:var(--surface);border:1px solid var(--soft);border-radius:var(--r-bar)}
+.brand{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.bar .links,.bar .btn,.bar .tel span{display:none}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--r);background:transparent;color:var(--text);cursor:pointer;transition:background-color .3s var(--ease)}
+.icon-btn:hover{background:var(--soft)}
+.bar .tel{width:44px;justify-content:center;border-radius:var(--r);transition:background-color .3s var(--ease)}
+.bar .tel:hover{background:var(--soft)}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s100);border-radius:var(--r);text-decoration:none;font-weight:500;transition:background-color .3s var(--ease)}
+.links a:hover{background:var(--soft)}
+
+/* Menü am Handy */
+.menu{width:100%;height:100%;max-width:none;max-height:none;border:0;background:var(--bg);color:var(--text);padding:var(--s200)}
+.menu-top{display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.menu ul{margin:var(--s400) 0}
+.menu li a{display:flex;align-items:center;min-height:64px;border-bottom:1px solid var(--soft-dark);font-size:1.5rem;line-height:2rem;font-weight:600;text-decoration:none}
+.menu .btn{width:100%}
+
+/* Hero */
+.hero{padding-block:var(--s400) var(--s700)}
+.where{font-size:.875rem;line-height:1.25rem;font-weight:500;color:var(--muted)}
+.hero h1{margin-top:var(--s75);font-size:2.25rem;line-height:2.5rem;font-weight:700;letter-spacing:-.03em}
+.hero h1 span{display:block}
+.lead{margin-top:var(--s200);max-width:480px;color:var(--muted)}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s75);margin-top:var(--s300)}
+.act .btn{width:100%}
+.act .tel{align-self:center}
+
+.schrank{width:100%;height:300px;margin-top:var(--s200);overflow:visible}
+.schrank path{stroke:var(--text);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.schrank .f-top{fill:var(--surface)}
+.schrank .f-front{fill:var(--soft)}
+.schrank .f-side{fill:var(--soft-dark)}
+.schrank .floor{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 7}
+.schrank .grip{stroke-width:5}
+.schrank .screw{fill:var(--mark)}
+.part{transition:transform .9s var(--ease);transition-delay:calc(var(--n)*.14s)}
+.zerlegt .part{transform:translate(var(--dx),var(--dy));transition:none}
+
+.more{margin-top:var(--s400)}
+.pick p{font-weight:600}
+.pick ul{display:flex;flex-wrap:wrap;gap:var(--s75);margin-top:var(--s100)}
+.pick a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s200);border-radius:var(--r);background:var(--soft);font-weight:600;text-decoration:none;transition:background-color .3s var(--ease),color .3s var(--ease),transform .2s var(--ease)}
+.pick a:hover{background:var(--text);color:var(--bg)}
+.trust{display:grid;gap:var(--s75);margin-top:var(--s300);font-size:.875rem;line-height:1.25rem;font-weight:500}
+.trust li{display:flex;gap:var(--s75)}
+.nb{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.trust .icon{color:var(--mark)}
+
+@media (min-width:600px){
+  .act{flex-direction:row;align-items:center;gap:var(--s300)}
+  .act .btn{width:auto}
+  .act .tel{align-self:auto}
+  .schrank{height:380px}
+}
+@media (min-width:960px){
+  .wrap{padding-inline:var(--s300)}
+  .head{padding-inline:var(--s300);top:var(--s100)}
+  .bar{padding-left:var(--s300)}
+  .bar .links{display:flex;margin-right:var(--s100)}
+  .bar .btn{display:inline-flex;min-height:44px;padding-inline:var(--s200);font-size:.875rem;line-height:1.25rem}
+  .bar .tel,.bar .open{display:none}
+  .hero{padding-block:var(--s700) var(--s800)}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;column-gap:var(--s600)}
+  .hero h1{margin-top:var(--s200);font-size:3.75rem;line-height:1;letter-spacing:-.035em}
+  .lead{margin-top:var(--s300);font-size:1.125rem;line-height:1.75rem}
+  .act{margin-top:var(--s400)}
+  .schrank{grid-column:2;grid-row:1/3;align-self:center;height:min(620px,68vh);margin:0}
+  .more{grid-column:1;margin-top:var(--s500)}
+}
+@media (min-width:1280px){.bar .tel{display:inline-flex;width:auto;padding-inline:var(--s100);font-size:.875rem}.bar .tel span{display:inline;text-decoration:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .part,.btn,.pick a{transition:none}
+  .btn:active,.pick a:active{transform:none}
+}
+
+/* ---------- Abschnitte ---------- */
+.block{padding-block:var(--s700)}
+.weiss{background:var(--surface)}
+.birke{background:var(--soft)}
+h2{font-size:1.875rem;line-height:2.25rem;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:1.25rem;line-height:1.75rem;font-weight:700;letter-spacing:-.01em}
+.kopf{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s100);margin-bottom:var(--s400)}
+.kopf h2{max-width:680px}
+
+.teil path{stroke:var(--text);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.teil .f-top{fill:var(--surface)}.teil .f-front{fill:var(--soft)}.teil .f-side{fill:var(--soft-dark)}.teil .f-dark{fill:var(--text)}
+.teil .grip{stroke-width:4}.teil .fuge{fill:none}
+.teil .f-mark{fill:var(--mark)}
+/* Küche groß, der Rest als Liste. Die ganze Zeile führt ins Formular. */
+.leistung{position:relative;display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--s200);align-items:center;padding-block:var(--s200);border-bottom:1px solid var(--line)}
+.leistung .teil{width:88px;height:88px}
+.leistung p{margin-top:var(--s50);color:var(--muted)}
+.leistung:first-child{grid-template-columns:minmax(0,1fr);padding:var(--s300) var(--s200);border:0;border-radius:var(--r);background:var(--surface)}
+.leistung:first-child .teil{width:100%;height:200px}
+.leistung:first-child{margin-bottom:var(--s100)}
+.los{display:inline-flex;align-items:center;gap:var(--s75);min-height:44px;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--line)}
+.los::after{content:"";position:absolute;inset:0}
+.los .icon{transition:transform .3s var(--ease)}
+.leistung:hover .los{text-decoration-color:currentColor}
+.leistung:hover .los .icon{transform:translateX(4px)}
+.los:focus-visible{outline:0}
+.leistung:has(.los:focus-visible){outline:3px solid var(--text);outline-offset:3px;border-radius:var(--r)}
+.zusatz{margin-top:var(--s300)}
+
+/* Wie die Bilder einer Aufbauanleitung: ein Rahmen, drei Felder, Ziffer oben links */
+.ablauf{list-style:none;counter-reset:n;border:2px solid var(--text);border-radius:var(--r)}
+.ablauf li{counter-increment:n;position:relative;padding:var(--s200)}
+.ablauf li+li{border-top:2px solid var(--text)}
+.ablauf li::before{content:counter(n);position:absolute;left:var(--s200);top:var(--s100);font-size:2.25rem;line-height:2.5rem;font-weight:700}
+.ablauf .teil{width:100%;height:140px;margin-bottom:var(--s200)}
+.ablauf p{color:var(--muted);margin-top:var(--s50)}
+.weiter{width:100%;margin-top:var(--s300)}
+
+.sterne{display:flex;gap:var(--s50);margin-bottom:var(--s200);color:var(--mark)}
+.sterne .icon{width:32px;height:32px}
+.stand{margin-top:var(--s75);color:var(--muted)}
+.beweis{display:grid;gap:var(--s300)}
+.stimmen li{padding-block:var(--s200);border-top:1px solid var(--line)}
+.stimmen li:last-child{border-bottom:1px solid var(--line)}
+.gross{margin:var(--s500) 0 var(--s200);font-size:1.5rem;line-height:2rem}
+.fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s75)}
+.fotos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r)}
+.stimmen li p:first-child{font-size:1.125rem;line-height:1.75rem}
+.portrait{overflow:hidden;border-radius:var(--r);background:var(--bg)}
+.portrait img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;object-position:62% 50%}
+.ueber{display:grid;gap:var(--s400)}
+.ueber h2+p{margin-top:var(--s200);max-width:560px}
+.fakten{margin-top:var(--s300);border-bottom:1px solid var(--line)}
+.fakten li{padding-block:var(--s100);border-top:1px solid var(--line);font-weight:600}
+.portrait{min-height:160px}
+
+.fragen h2{margin-bottom:var(--s200)}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s200);min-height:64px;padding-block:var(--s200);font-size:1.125rem;line-height:1.75rem;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .icon{transition:transform .3s var(--ease)}
+details[open] summary .icon{transform:rotate(45deg)}
+details p{padding-bottom:var(--s300);max-width:640px;color:var(--muted)}
+
+.kontakt{display:grid;gap:var(--s400)}
+.kontakt h2+p{margin-top:var(--s200);max-width:480px;color:var(--muted)}
+dl{display:grid;gap:var(--s200);margin-top:var(--s300)}
+dt{font-size:.875rem;line-height:1.25rem;color:var(--muted)}
+dd{font-weight:600}
+.karte{min-width:0}
+form,#danke{display:grid;gap:var(--s300)}
+form[hidden],#danke[hidden]{display:none}
+.falle{position:absolute;left:-9999px}
+#meldung:empty{display:none}
+.live .nur-demo{display:none}
+@media (scripting:none){#anfrage{display:none}}
+fieldset{border:0;min-width:0}
+legend,.feld label{font-weight:600}
+.feld label span{font-weight:400;color:var(--muted)}
+.wahl{display:flex;flex-wrap:wrap;gap:var(--s75);margin-top:var(--s75)}
+.wahl label{position:relative;cursor:pointer}
+.wahl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.wahl span{display:flex;align-items:center;min-height:44px;padding-inline:var(--s200);border:1px solid var(--line);border-radius:var(--r);background:var(--bg);transition:background-color .3s var(--ease),color .3s var(--ease)}
+.wahl label:hover span{background:var(--soft)}
+.wahl input:checked+span{background:var(--text);border-color:var(--text);color:var(--bg)}
+.wahl input:focus-visible+span{outline:3px solid var(--text);outline-offset:3px}
+.feld{display:grid;gap:var(--s75);min-width:0}
+.paar{display:grid;gap:var(--s300)}
+.feld input,.feld textarea{width:100%;min-width:0;min-height:48px;padding:var(--s100);border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--text);font:inherit}
+.feld textarea{resize:vertical}
+.feld ::placeholder{color:var(--muted);opacity:1}
+.feld input[type=file]{border-style:dashed;padding:var(--s100)}
+::file-selector-button{min-height:44px;margin-right:var(--s100);padding-inline:var(--s200);border:2px solid var(--text);border-radius:var(--r);background:var(--surface);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+#vorschau{height:160px;max-width:100%;object-fit:contain;object-position:left}
+.feld [aria-invalid=true]{border:2px solid var(--mark)}
+.feld [aria-invalid=true]:focus-visible{outline-color:var(--mark)}
+.fehler{color:var(--mark);font-size:.875rem;line-height:1.25rem;font-weight:600}
+.klein{font-size:.875rem;line-height:1.25rem;color:var(--muted)}
+.klein a{padding-block:var(--s200)}
+form .btn{width:100%}
+.post{display:grid;gap:var(--s100);padding:var(--s200);border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+#danke .btn{justify-self:start}
+
+footer{background:var(--text);color:var(--bg);padding-block:var(--s400)}
+footer .wrap{display:grid;gap:var(--s200)}
+footer ul{display:flex;gap:var(--s300)}
+footer li a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+footer :focus-visible{outline-color:var(--soft)}
+.recht{display:grid;gap:var(--s300);padding-block:var(--s700)}
+.recht h1{font-size:2.25rem;line-height:2.5rem}
+
+@media (min-width:600px){
+  .paar{grid-template-columns:1fr 1fr;gap:var(--s300) var(--s200)}
+  .weiter{width:auto}
+  form .btn{width:auto;justify-self:start}
+  footer .wrap{grid-template-columns:1fr auto;align-items:center}
+}
+@media (min-width:720px){
+  .hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;column-gap:var(--s400)}
+  .hero h1{font-size:3rem;line-height:1.05}
+  .schrank{grid-column:2;grid-row:1/3;align-self:center;height:420px;margin:0}
+  .more{grid-column:1}
+  .act{flex-direction:column;align-items:flex-start;gap:var(--s75)}
+  .leistungen{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);column-gap:var(--s300)}
+  .leistung:first-child{margin-bottom:0;grid-row:1/5;align-content:center}
+  .leistung:first-child .teil{height:300px}
+  .ablauf{display:grid;grid-template-columns:repeat(3,1fr)}
+  .ablauf li+li{border-top:0;border-left:2px solid var(--text)}
+  .ablauf .teil{height:170px}
+  .beweis,.ueber{grid-template-columns:1fr 1fr}
+  dl{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .hero h1{font-size:3.75rem;line-height:1}
+  .act{flex-direction:row;align-items:center;gap:var(--s300)}
+  .schrank{height:min(620px,68vh)}
+  .ablauf li{padding:var(--s300)}
+  .ablauf .teil{height:200px}
+  dl{grid-template-columns:1fr}
+  .block{padding-block:96px}
+  h2{font-size:3rem;line-height:1.05;letter-spacing:-.035em}
+  .kopf{margin-bottom:var(--s600)}
+  .leistungen{column-gap:var(--s600)}
+  .leistung:first-child{padding:var(--s400)}
+  .leistung:first-child .teil{height:360px}
+  .beweis,.ueber{grid-template-columns:1fr 1fr;gap:var(--s700);align-items:center}
+  .fragen{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--s700)}
+  .fragen h2{position:sticky;top:112px;align-self:start}
+  .kontakt{grid-template-columns:1fr 1.4fr;gap:var(--s800)}
+  .portrait{min-height:320px}
+  .fotos{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s200)}
+}
+@media (prefers-reduced-motion:reduce){summary .icon,.wahl span{transition:none}}
+@media (min-width:1200px){.hero h1{font-size:4.5rem;letter-spacing:-.04em}.trust{display:flex;gap:var(--s300)}}
+@media (prefers-reduced-motion:reduce){.los .icon{transition:none}.leistung:hover .los .icon{transform:none}}
+/* Kontrastmodus von Windows: Auswahl bleibt erkennbar */
+@media (forced-colors:active){.wahl input:checked+span{border:3px solid Highlight;text-decoration:underline}}
+
+/* ---------- Scroll-Film: die Küche baut sich beim Scrollen auf ---------- */
+.film{position:relative;height:640vh;margin-top:-68px;color:var(--text)}
+.film .rahmen{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#D3C8B9}
+.film canvas,.film .poster{position:absolute;left:0;bottom:0;width:100%;height:54%;display:block;object-fit:cover}
+.film .poster{z-index:0}.film canvas{z-index:1}
+.tafel{position:absolute;z-index:2;left:var(--s200);right:var(--s200);top:92px;transition:opacity .35s var(--ease),transform .5s var(--ease),visibility 0s .35s;opacity:0;visibility:hidden;transform:translateY(16px)}
+.tafel.da{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.film h1{margin-top:var(--s50);font-size:2.125rem;line-height:1.08;font-weight:700;letter-spacing:-.03em}
+.film h1 span{display:block}
+.film .where,.film .lead{color:#3F3A32}
+.film .lead{margin-top:var(--s100)}
+.film .act{margin-top:var(--s200)}
+.schrittkarte{display:grid;gap:var(--s100)}
+.schrittkarte b{font-size:3.75rem;line-height:1;font-weight:700;letter-spacing:-.04em}
+.schrittkarte p{font-size:1.75rem;line-height:1.15;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.schluss .titel{font-size:1.875rem;line-height:1.1;font-weight:700;letter-spacing:-.03em}
+.schluss .pick{margin-top:var(--s200)}.schluss .trust{display:grid;gap:var(--s75);margin-top:var(--s200)}
+.pfeil{position:absolute;z-index:2;left:50%;bottom:var(--s200);display:grid;place-items:center;width:44px;height:44px;margin-left:-22px;border-radius:var(--r);background:var(--bg);color:var(--text);transition:opacity .3s var(--ease)}
+.pfeil svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pfeil.weg{opacity:0;visibility:hidden}
+@media (min-width:960px){
+  .film canvas,.film .poster{height:100%}
+  .tafel{right:auto;left:max(var(--s300),calc((100vw - 1200px)/2 + var(--s300)))}
+  .beginn{left:0;right:0;top:clamp(104px,14vh,150px);display:grid;justify-items:center;text-align:center}
+  .film h1{font-size:clamp(3rem,7.4vh,4rem);line-height:1}
+  .film .lead{max-width:560px;font-size:1.0625rem;line-height:1.625rem}
+  .film .act{justify-content:center}
+  .schrittkarte{top:auto;bottom:var(--s600);grid-template-columns:auto 1fr;align-items:center;gap:var(--s300);max-width:470px;padding:var(--s200) var(--s400) var(--s200) var(--s300);background:var(--bg);border-radius:var(--r)}
+  .schrittkarte p{font-size:1.5rem}
+  .schluss{top:auto;bottom:var(--s600);width:440px;padding:var(--s300);background:var(--bg);border-radius:var(--r)}
+}
+@media (max-height:640px) and (min-width:960px){.film .lead{display:none}}
+@media (prefers-reduced-motion:reduce){.tafel,.tafel.da{transition:none}}
+
+/* ---------- Möbelbilder ---------- */
+.bild{position:relative;overflow:hidden;border-radius:var(--r);background:var(--soft);isolation:isolate}
+.bild img,.bild canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bild canvas{opacity:0}
+.bild.lebt canvas{opacity:1}
+.leistungen{display:grid;gap:var(--s500)}
+.leistung,.leistung:first-child{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0;border:0;border-radius:0;background:none}
+.leistung .bild{aspect-ratio:var(--v);margin-bottom:var(--s200)}
+.leistung .los{margin-top:var(--s50)}
+.leistung:has(.los:focus-visible){outline-offset:var(--s75)}
+.zusatz+.zusatz{margin-top:var(--s75)}
+.bildhinweis{color:var(--muted);font-size:.875rem;line-height:1.25rem}
+.ablauf{overflow:hidden}
+.ablauf .bild{aspect-ratio:1.45;margin:calc(var(--s200)*-1) calc(var(--s200)*-1) var(--s200);border-radius:0}
+.ablauf li::before{left:0;top:0;z-index:1;display:grid;place-items:center;width:56px;height:56px;background:var(--surface);border:solid var(--text);border-width:0 2px 2px 0;font-size:1.75rem;line-height:1}
+@media (min-width:720px){
+  .leistungen{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:none;gap:var(--s600) var(--s300)}
+  .leistung{grid-column:span 5}
+  .leistung:first-child{grid-column:1/-1;grid-row:auto}
+  .leistung:nth-child(2),.leistung:nth-child(5){grid-column:span 7}
+  /* breit und schmal nebeneinander, gleiche Höhe */
+  .leistung:nth-child(2) .bild,.leistung:nth-child(5) .bild{aspect-ratio:1.313}
+  .leistung:nth-child(3) .bild,.leistung:nth-child(4) .bild{aspect-ratio:.924}
+}
+@media (min-width:960px){
+  .leistung p{max-width:560px}
+  .ablauf .bild{margin:calc(var(--s300)*-1) calc(var(--s300)*-1) var(--s300)}
+}
+@media (max-width:719px){.leistung:first-child .bild{aspect-ratio:1.32}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<aside class="hint" aria-label="Hinweis zum Eigenprojekt">Eigenprojekt von Meoform. Betrieb, Namen und Bewertungen sind frei erfunden.</aside>
+<header class="head"><div class="bar">
+  <a class="brand" href="#top">Möbelmontage Holtmar</a>
+  <nav aria-label="Hauptnavigation"><ul class="links"><li><a href="#leistungen">Leistungen</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#ueber-uns">Über uns</a></li><li><a href="#fragen">Fragen</a></li></ul></nav>
+  <a class="tel" href="tel:+491713920047" aria-label="0171 3920047 anrufen"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg><span>0171 3920047</span></a>
+  <a class="btn" href="#kontakt">Anfrage senden</a>
+  <button class="icon-btn open" type="button" aria-label="Menü öffnen" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
+</div></header>
+<dialog class="menu" id="menu" aria-label="Menü">
+  <div class="menu-top"><span>Möbelmontage Holtmar</span><button class="icon-btn close" type="button" aria-label="Menü schließen"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
+  <nav aria-label="Menü"><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#ueber-uns">Über uns</a></li><li><a href="#fragen">Fragen</a></li></ul></nav>
+  <a class="btn btn-lg" href="#kontakt">Anfrage mit Foto senden</a>
+</dialog>
+<main id="inhalt">
+<section class="film" id="top" aria-labelledby="titel"><div class="rahmen">
+  <img class="poster" src="film/000.webp" alt="" width="1120" height="630"><canvas aria-hidden="true"></canvas>
+  <div class="tafel beginn da" data-von="-1" data-bis=".085"><p class="where">Möbelmontage in Ahornbrück</p>
+    <h1 id="titel"><span>Geliefert ist es. </span><span>Wir bauen es auf.</span></h1>
+    <p class="lead">Sie haben eine Küche oder neue Möbel gekauft und möchten sie nicht selbst aufbauen? Herr Holtmar übernimmt das in und um Ahornbrück.</p>
+    <div class="act"><a class="btn btn-lg" href="#kontakt">Anfrage mit Foto senden</a><a class="tel" href="tel:+491713920047"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg><span>0171 3920047</span></a></div></div>
+  <div class="tafel schrittkarte" data-von=".15" data-bis=".37"><b aria-hidden="true">1</b><p>Unterschränke ausrichten</p></div>
+  <div class="tafel schrittkarte" data-von=".42" data-bis=".645"><b aria-hidden="true">2</b><p>Hängeschränke montieren</p></div>
+  <div class="tafel schrittkarte" data-von=".67" data-bis=".835"><b aria-hidden="true">3</b><p>Fronten und Griffe anbringen</p></div>
+  <div class="tafel schluss" data-von=".925" data-bis="2"><div class="pick"><p id="wahl">Was soll aufgebaut werden?</p>
+    <ul aria-labelledby="wahl"><li><a href="#kontakt" data-wahl="Küche">Küche</a></li><li><a href="#kontakt" data-wahl="Schrank">Schrank</a></li><li><a href="#kontakt" data-wahl="Bett">Bett</a></li><li><a href="#kontakt" data-wahl="Anderes Möbelstück">Anderes Möbelstück</a></li></ul></div>
+    <ul class="trust"><li><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><span>4,9 Sterne bei 37 Bewertungen <span class="nb">(Beispielwert)</span></span></li><li><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></svg>Aus Ahornbrück</li></ul></div>
+  <span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+</div></section>
+
+<section class="block" id="leistungen" aria-labelledby="h-leistungen"><div class="wrap">
+  <div class="kopf"><h2 id="h-leistungen">Küche oder Schrank, Hauptsache aufgebaut.</h2></div>
+  <ul class="leistungen"><li class="leistung"><div class="bild" style="--v:1.900" data-tiefe="img/kueche-tiefe.webp"><img src="img/kueche.webp" alt="Helle Küche mit Kochinsel" width="2080" height="1095" loading="lazy" decoding="async"></div><div><h3>Küche aufbauen</h3><p>Unterschränke ausrichten, Hängeschränke montieren, Fronten und Griffe anbringen. Schicken Sie am besten den Küchenplan mit.</p><a class="los" href="#kontakt" data-wahl="Küche">Anfragen<span class="sr">: Küche aufbauen</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div></li><li class="leistung"><div class="bild" style="--v:1.314" data-tiefe="img/kleiderschrank-tiefe.webp"><img src="img/kleiderschrank.webp" alt="Kleiderschrank mit Glastüren und Licht" width="1640" height="1248" loading="lazy" decoding="async"></div><div><h3>Kleiderschrank aufbauen</h3><p>Korpus, Türen und Innenteile. Schreiben Sie dazu, ob es Schiebetüren oder Drehtüren sind.</p><a class="los" href="#kontakt" data-wahl="Schrank">Anfragen<span class="sr">: Kleiderschrank aufbauen</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div></li><li class="leistung"><div class="bild" style="--v:0.910" data-tiefe="img/bett-tiefe.webp"><img src="img/bett.webp" alt="Doppelbett mit Nachttischen" width="1240" height="1363" loading="lazy" decoding="async"></div><div><h3>Bett aufbauen</h3><p>Gestell, Lattenrost und Kopfteil.</p><a class="los" href="#kontakt" data-wahl="Bett">Anfragen<span class="sr">: Bett aufbauen</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div></li><li class="leistung"><div class="bild" style="--v:0.910" data-tiefe="img/regal-tiefe.webp"><img src="img/regal.webp" alt="Bücherregal mit offenen Fächern" width="1240" height="1363" loading="lazy" decoding="async"></div><div><h3>Regal oder Wohnwand aufbauen</h3><p>Einzeln oder über die ganze Wand.</p><a class="los" href="#kontakt" data-wahl="Regal">Anfragen<span class="sr">: Regal oder Wohnwand aufbauen</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div></li><li class="leistung"><div class="bild" style="--v:1.314" data-tiefe="img/buero-tiefe.webp"><img src="img/buero.webp" alt="Schreibtisch mit Rollcontainer und Aktenschrank" width="1640" height="1248" loading="lazy" decoding="async"></div><div><h3>Büromöbel aufbauen</h3><p>Schreibtische, Schränke und Container.</p><a class="los" href="#kontakt" data-wahl="Büromöbel">Anfragen<span class="sr">: Büromöbel aufbauen</span><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div></li></ul>
+  <p class="zusatz bildhinweis">Die Möbelbilder auf dieser Seite sind Beispiele, am Computer erstellt.</p>
+  <p class="zusatz">Abbau und Umzug: auf Anfrage. Wasser- und Elektroanschlüsse übernimmt ein Fachbetrieb.</p>
+</div></section>
+<section class="block weiss" id="ablauf" aria-labelledby="h-ablauf"><div class="wrap">
+  <div class="kopf"><h2 id="h-ablauf">Vom Karton zum fertigen Möbel.</h2></div>
+  <ol class="ablauf"><li><div class="bild" style="--v:1.449" data-tiefe="img/ablauf-1-tiefe.webp"><img src="img/ablauf-1.webp" alt="Gelieferte Möbelkartons an der Wand" width="1200" height="828" loading="lazy" decoding="async"></div><h3>Foto schicken</h3><p>Fotografieren Sie Kartons, Plan oder Bestellung und schreiben Sie dazu, wann geliefert wird.</p></li><li><div class="bild" style="--v:1.449" data-tiefe="img/ablauf-2-tiefe.webp"><img src="img/ablauf-2.webp" alt="Wandkalender mit eingekreistem Tag" width="1200" height="828" loading="lazy" decoding="async"></div><h3>Termin abstimmen</h3><p>Herr Holtmar meldet sich und klärt mit Ihnen Umfang, Preis und Tag.</p></li><li><div class="bild" style="--v:1.449" data-tiefe="img/ablauf-3-tiefe.webp"><img src="img/ablauf-3.webp" alt="Fertig aufgebauter Kleiderschrank" width="1200" height="828" loading="lazy" decoding="async"></div><h3>Aufbauen lassen</h3><p>Herr Holtmar baut auf. Danach sehen Sie sich das Ergebnis gemeinsam an.</p></li></ol>
+  <a class="btn btn-lg weiter" href="#kontakt">Anfrage mit Foto senden</a>
+</div></section>
+<section class="block" id="bewertungen" aria-labelledby="h-bewertungen"><div class="wrap">
+  <div class="beweis"><div><div class="sterne"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></div><h2 id="h-bewertungen">4,9 Sterne bei 37 Bewertungen</h2><p class="stand">Zahlen und Stimmen sind Beispiele, frei erfunden.</p></div><ul class="stimmen"><li><p>„Donnerstag kam die Küche, Freitag stand sie. Alle Fronten sitzen gerade, und die Kartons lagen gefaltet im Flur.“</p><p class="stand">Miriam K., November 2026</p></li><li><p>„Vier Meter Kleiderschrank, zweiter Stock, kein Aufzug. Pünktlich gekommen, ruhig gearbeitet, sauber hinterlassen.“</p><p class="stand">Thomas R., Oktober 2026</p></li></ul></div>
+  <h3 class="gross">Fertig aufgebaut.</h3>
+  <ul class="fotos"><li><img src="img/f-kueche.webp" alt="Küche mit Kochinsel am Abend" width="640" height="640" loading="lazy" decoding="async"></li><li><img src="img/f-schrank.webp" alt="Kleiderschrank mit beleuchteten Fächern" width="640" height="640" loading="lazy" decoding="async"></li><li><img src="img/f-regal.webp" alt="Eingeräumtes Regal mit offenen Fächern" width="640" height="640" loading="lazy" decoding="async"></li><li><img src="img/f-detail.webp" alt="Küchenfronten mit schmalen schwarzen Griffen" width="640" height="640" loading="lazy" decoding="async"></li></ul>
+</div></section>
+<section class="block birke" id="ueber-uns" aria-labelledby="h-ueber"><div class="wrap ueber">
+  <div><h2 id="h-ueber">Herr Holtmar aus Ahornbrück</h2><p>Möbelmontage Holtmar sitzt am Birkenhof in Ahornbrück. Ihr Ansprechpartner ist Jonas Holtmar. Schicken Sie ihm ein Foto von dem, was aufgebaut werden soll, oder rufen Sie an.</p><ul class="fakten"><li>Jonas Holtmar, gelernter Tischler</li><li>Baut seit 2014 Möbel auf</li><li>Kommt allein, bei großen Küchen zu zweit</li></ul></div>
+  <div class="portrait"><img src="img/werkzeug.webp" alt="Zollstock und roter Zimmermannsbleistift auf einer hellen Holzplatte" width="1400" height="933" loading="lazy" decoding="async"></div>
+</div></section>
+<section class="block" id="fragen" aria-labelledby="h-fragen"><div class="wrap fragen">
+  <h2 id="h-fragen">Häufige Fragen</h2>
+  <div><details><summary>Was kostet der Aufbau, und bleibt es bei dem Preis?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Das hängt davon ab, was und wie viel aufgebaut wird. Mit Foto und Stückzahl lässt sich der Aufwand besser einschätzen. Den Preis klären Sie mit Herrn Holtmar vor dem Termin. Abgerechnet wird ein Festpreis, die Anfahrt ist im Umkreis von 30 Kilometern enthalten.</p></details><details><summary>Was ist, wenn etwas beschädigt ist oder nicht passt?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Fotografieren Sie beschädigte Kartons am besten gleich bei der Lieferung. Fehlt beim Aufbau ein Teil oder ist die Wand schief, dann zeigt Herr Holtmar Ihnen das sofort und bespricht mit Ihnen, wie es weitergeht. Für Schäden beim Aufbau ist der Betrieb haftpflichtversichert.</p></details><details><summary>Klappt der Aufbau passend zum Liefertermin?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Nennen Sie den Liefertermin gleich in der Anfrage, dann kann Herr Holtmar den Aufbau danach planen. Üblicher Vorlauf: ein bis zwei Wochen.</p></details><details><summary>Welche Angaben helfen vorab?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Ein Foto der Kartons oder der Bestellung, Hersteller und Modell, die Zahl der Möbelstücke, der Liefertermin und das Stockwerk.</p></details><details><summary>Kommen Sie auch in meinen Ort?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Der Betrieb sitzt in Ahornbrück. Gefahren wird im Umkreis von 30 Kilometern.</p></details><details><summary>Kann ich auch einfach anrufen?<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Ja, unter 0171 3920047. Wenn gerade niemand abnimmt, schicken Sie Ihre Anfrage mit Foto über das Formular.</p></details></div>
+</div></section>
+<section class="block weiss" id="kontakt" aria-labelledby="h-kontakt"><div class="wrap kontakt">
+  <div><h2 id="h-kontakt">Was sollen wir aufbauen?</h2><p>Foto, Name, E-Mail und ein kurzer Satz genügen. Herr Holtmar meldet sich persönlich.</p>
+    <dl><div><dt>Telefon</dt><dd><a class="tel" href="tel:+491713920047"><span>0171 3920047</span></a></dd></div>
+    <div><dt>Adresse</dt><dd>Birkenhof 7<br>12345 Ahornbrück</dd></div>
+    <div><dt>E-Mail</dt><dd>hallo@holtmar.example</dd></div><div><dt>Erreichbar</dt><dd>Montag bis Freitag, 7 bis 17 Uhr</dd></div></dl></div>
+  <div class="karte">
+  <noscript><p>Das Formular braucht JavaScript. Rufen Sie an: <a class="tel" href="tel:+491713920047"><span>0171 3920047</span></a></p></noscript>
+  <!-- data-ziel leer = Vorführung, es wird nichts verschickt -->
+  <form id="anfrage" method="post" data-ziel="">
+    <div class="falle" aria-hidden="true"><label for="website">Bitte frei lassen</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <fieldset><legend>Worum geht es?</legend><div class="wahl"><label><input type="radio" name="art" value="Küche"><span>Küche</span></label><label><input type="radio" name="art" value="Schrank"><span>Schrank</span></label><label><input type="radio" name="art" value="Bett"><span>Bett</span></label><label><input type="radio" name="art" value="Regal"><span>Regal</span></label><label><input type="radio" name="art" value="Büromöbel"><span>Büromöbel</span></label><label><input type="radio" name="art" value="Anderes Möbelstück"><span>Anderes Möbelstück</span></label></div></fieldset>
+    <div class="feld"><label for="foto">Foto von Kartons, Plan oder Bestellung <span>(optional)</span></label><input id="foto" name="foto" type="file" accept="image/*"><img id="vorschau" alt="" hidden></div>
+    <div class="paar"><div class="feld"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-f"><p class="fehler" id="name-f" hidden>Bitte geben Sie Ihren Namen an.</p></div><div class="feld"><label for="email">E-Mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-f"><p class="fehler" id="email-f" hidden>Bitte prüfen Sie die E-Mail-Adresse, zum Beispiel name@beispiel.de.</p></div>
+    <div class="feld"><label for="telefon">Telefon <span>(optional)</span></label><input id="telefon" name="telefon" type="tel" autocomplete="tel"></div><div class="feld"><label for="ort">Ort oder PLZ <span>(optional)</span></label><input id="ort" name="ort" autocomplete="postal-code"></div></div>
+    <div class="feld"><label for="nachricht">Ihre Nachricht</label><textarea id="nachricht" name="nachricht" rows="4" required aria-describedby="nachricht-f" placeholder="Zum Beispiel: Küche mit acht Schränken, Lieferung am 14. Januar, zweiter Stock."></textarea><p class="fehler" id="nachricht-f" hidden>Bitte schreiben Sie kurz, was aufgebaut werden soll.</p></div>
+    <p class="klein">Ihre Angaben werden nur für die Bearbeitung der Anfrage genutzt. Mehr in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</p>
+    <p class="fehler" id="meldung" role="alert"></p>
+    <button class="btn btn-lg" type="submit">Anfrage senden</button>
+  </form>
+  <div id="danke" tabindex="-1" hidden>
+    <h3>Danke, Ihre Anfrage ist da.</h3>
+    <div class="post nur-demo"><p class="klein">Automatische Antwort an den Kunden</p><p>Guten Tag <span id="d-name"></span>,</p><p>vielen Dank für Ihre Anfrage. Sie ist angekommen. Ich melde mich persönlich bei Ihnen, um alles Weitere zu besprechen.</p><p id="d-foto" hidden>Ihr Foto ist ebenfalls angekommen.</p><p>Viele Grüße<br>Möbelmontage Holtmar</p></div>
+    <p class="klein nur-demo">Demo von Meoform: Es wurde nichts verschickt. In der fertigen Seite bekommt der Kunde diese Antwort automatisch.</p>
+    <button class="btn nur-demo" type="button" id="nochmal">Noch einmal testen</button>
+  </div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Möbelmontage Holtmar<br>Birkenhof 7, 12345 Ahornbrück<br>Frei erfundenes Unternehmen</p><nav aria-label="Rechtliches"><ul><li><a href="../impressum.html">Impressum</a></li><li><a href="../datenschutz.html">Datenschutz</a></li><li><a href="../index.html">Zu Meoform</a></li></ul></nav></div></footer>
+<script>// Menü am Handy: <dialog> hält den Fokus und schließt mit Escape
+const menu = document.getElementById('menu');
+document.querySelector('.open').addEventListener('click', () => menu.showModal());
+menu.addEventListener('click', e => { if (e.target.closest('a, .close')) menu.close(); });
+matchMedia('(min-width:960px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
+
+// Auswahl im Hero markiert dasselbe Möbelstück im Formular
+const form = document.getElementById('anfrage');
+document.querySelectorAll('[data-wahl]').forEach(a => a.addEventListener('click', () => {
+  form.elements.art.value = a.dataset.wahl;
+}));
+
+// Vorschau des Fotos, das Bild bleibt im Browser
+const foto = document.getElementById('foto'), vorschau = document.getElementById('vorschau');
+let url = '';
+const zeigeFoto = () => {
+  if (url) URL.revokeObjectURL(url);
+  url = foto.files[0] ? URL.createObjectURL(foto.files[0]) : '';
+  vorschau.hidden = !url;
+  if (url) { vorschau.src = url; vorschau.alt = 'Vorschau: ' + foto.files[0].name; }
+  else vorschau.removeAttribute('src');
+};
+foto.addEventListener('change', zeigeFoto);
+
+// Prüfen beim Absenden, Fehler stehen direkt am Feld
+form.noValidate = true;
+const pflicht = [...form.querySelectorAll('[required]')];
+const pruefe = el => {
+  const ok = el.value.trim() !== '' && el.checkValidity();
+  el.setAttribute('aria-invalid', String(!ok));
+  document.getElementById(el.id + '-f').hidden = ok;
+  return ok;
+};
+pflicht.forEach(el => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') pruefe(el); }));
+
+// Absenden. Ohne data-ziel ist es eine Vorführung, dann wird nichts verschickt
+const danke = document.getElementById('danke'), meldung = document.getElementById('meldung');
+const knopf = form.querySelector('[type=submit]');
+const fehlgeschlagen = 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal oder rufen Sie an: 0171 3920047.';
+let laeuft = false;
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (laeuft) return;
+  meldung.textContent = '';
+  const falsch = pflicht.filter(el => !pruefe(el));
+  if (falsch.length) { falsch[0].focus(); return; }
+  // Unsichtbares Feld: Menschen lassen es leer, einfache Spam-Programme füllen es aus
+  if (form.elements.website.value) { meldung.textContent = fehlgeschlagen; return; }
+  const ziel = form.dataset.ziel;
+  if (ziel) {
+    laeuft = true; knopf.setAttribute('aria-disabled', 'true');
+    try {
+      const antwort = await fetch(ziel, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!antwort.ok) throw new Error(antwort.status);
+    } catch { meldung.textContent = fehlgeschlagen; return; }
+    finally { laeuft = false; knopf.removeAttribute('aria-disabled'); }
+  }
+  danke.classList.toggle('live', Boolean(ziel));
+  document.getElementById('d-name').textContent = form.elements.name.value.trim();
+  document.getElementById('d-foto').hidden = !foto.files.length;
+  form.hidden = true; danke.hidden = false; danke.focus();
+});
+document.getElementById('nochmal').addEventListener('click', () => {
+  form.reset(); zeigeFoto();
+  danke.hidden = true; form.hidden = false; form.elements.name.focus();
+});
+</script>
+<script>// Scroll-scrubbed film: a tall section pins a canvas while the visitor scrolls, and scroll
+// position picks the frame. Plays an image sequence (exact, recommended) or a video.
+//
+//   <section id="film" style="height: 500vh">
+//     <div style="position: sticky; top: 0; height: 100vh"><canvas></canvas></div>
+//   </section>
+//
+//   import { ScrollFilm } from "./scroll-film.js";
+//   const film = new ScrollFilm({
+//     section: document.querySelector("#film"),
+//     canvas: document.querySelector("#film canvas"),
+//     frames: { count: 120, src: (i) => `film/${innerWidth < 760 ? "sm" : "lg"}/${String(i).padStart(3, "0")}.webp` },
+//     keys: [[0, 0], [0.25, 40], [0.4, 40], [1, 119]],   // optional: [progress, frame] with holds
+//     onUpdate: ({ progress, frame, index }) => {},   // captions, counters, layer parallax
+//     onReady: () => document.body.classList.add("film-ready"),   // first frame decoded
+//   });
+//
+// Video instead of frames: video: { src: "film.mp4" }. The file is fetched whole into a blob,
+// so seeks never wait on the network; encode it with prep.py --video (short GOP) or seeks lag.
+//
+// keys map scroll progress (0..1 through the pinned stretch) to frame numbers, piecewise
+// linear. Two keys with the same frame make a hold: the film waits while text scrolls past.
+// Without keys, progress maps straight onto the whole film.
+//
+// Reduced motion: with prefers-reduced-motion, the film steps between key frames instead of
+// playing continuously (reducedMotion: "steps"), or shows one still (reducedMotion: "still").
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+class ScrollFilm {
+  constructor({ section, canvas, frames = null, video = null, keys = null, fit = "cover", focus = [0.5, 0.5],
+                smooth = 0.18, reducedMotion = "steps", maxDpr = 2, onUpdate = null, onReady = null }) {
+    if (!frames === !video) throw new Error("ScrollFilm needs frames or video");
+    Object.assign(this, { section, canvas, keys, fit, focus, smooth, maxDpr, onUpdate, onReady });
+    this.ctx = canvas.getContext("2d");
+    this.reduced = matchMedia("(prefers-reduced-motion: reduce)").matches ? reducedMotion : null;
+    this.progress = 0;
+    this.frame = 0;
+    this.shown = -1;
+    this.live = true;
+    this.last = 0;
+
+    if (frames) {
+      this.count = frames.count;
+      this.images = new Array(this.count);
+      this.srcOf = frames.src;
+      this.loadFrames();
+    } else {
+      this.count = 0;
+      this.loadVideo(video);
+    }
+
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(canvas);
+    new IntersectionObserver(([e]) => { this.live = e.isIntersecting; }, { rootMargin: "50% 0px" }).observe(section);
+    this.tick = this.tick.bind(this);
+    requestAnimationFrame(this.tick);
+  }
+
+  // frame 0 first (it is the poster), then a coarse-to-fine spread so a fast scroller always
+  // finds a near frame, then the rest
+  loadFrames() {
+    const order = [0];
+    for (let stride = 64; stride >= 1; stride >>= 1)
+      for (let i = 0; i < this.count; i += stride) if (!order.includes(i)) order.push(i);
+    if (!order.includes(this.count - 1)) order.splice(1, 0, this.count - 1);
+    let next = 0;
+    const worker = async () => {
+      while (next < order.length) {
+        const i = order[next++];
+        const img = new Image();
+        img.decoding = "async";
+        img.src = this.srcOf(i);
+        try { await img.decode(); this.images[i] = img; if (i === this.target()) this.shown = -1; } catch { /* skip */ }
+        if (i === 0) this.onReady?.(this);
+      }
+    };
+    for (let k = 0; k < 6; k++) worker();  // six in flight
+  }
+
+  async loadVideo({ src, fps = 24 }) {
+    const v = document.createElement("video");
+    Object.assign(v, { muted: true, playsInline: true, preload: "auto" });
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    try {
+      const blob = await (await fetch(src)).blob();
+      v.src = URL.createObjectURL(blob);
+    } catch {
+      v.src = src;
+    }
+    await new Promise((r) => v.addEventListener("loadeddata", r, { once: true }));
+    this.video = v;
+    this.fps = fps;
+    this.count = Math.max(1, Math.round(v.duration * fps));
+    v.addEventListener("seeked", () => { this.shown = -1; });
+    this.shown = -1;
+    this.onReady?.(this);
+  }
+
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr);
+    const w = Math.round(this.canvas.clientWidth * dpr), h = Math.round(this.canvas.clientHeight * dpr);
+    if (w && h && (this.canvas.width !== w || this.canvas.height !== h)) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+      this.shown = -1;
+    }
+  }
+
+  scrollProgress() {
+    const r = this.section.getBoundingClientRect();
+    const run = r.height - innerHeight;
+    return run > 0 ? clamp(-r.top / run, 0, 1) : 0;
+  }
+
+  frameAt(p) {
+    const last = this.count - 1;
+    if (!this.keys) return p * last;
+    const k = this.keys;
+    if (p <= k[0][0]) return k[0][1];
+    for (let i = 1; i < k.length; i++) {
+      if (p <= k[i][0]) {
+        const [p0, f0] = k[i - 1], [p1, f1] = k[i];
+        return f0 + (f1 - f0) * (p1 > p0 ? (p - p0) / (p1 - p0) : 1);
+      }
+    }
+    return k[k.length - 1][1];
+  }
+
+  target() { return clamp(Math.round(this.frame), 0, Math.max(0, this.count - 1)); }
+
+  tick(now) {
+    requestAnimationFrame(this.tick);
+    const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 1 / 60;
+    this.last = now;
+    if (!this.live || !this.count) return;
+    this.progress = this.scrollProgress();
+    let want = this.frameAt(this.progress);
+    if (this.reduced === "still") want = this.keys ? this.keys[this.keys.length - 1][1] : 0;
+    else if (this.reduced === "steps" && this.keys) {
+      want = this.keys.reduce((best, [, f]) => (Math.abs(f - want) < Math.abs(best - want) ? f : best), this.keys[0][1]);
+    }
+    // ease toward the scroll target, frame-rate independent: wheel steps become motion, not jumps
+    const s = this.reduced ? 1 : this.smooth;
+    this.frame += (want - this.frame) * (s >= 1 ? 1 : 1 - Math.pow(1 - s, dt * 60));
+    if (Math.abs(want - this.frame) < 0.02) this.frame = want;
+    const i = this.target();
+    if (this.video) this.seekVideo(i);
+    if (i !== this.shown) this.draw(i);
+    this.onUpdate?.({ progress: this.progress, frame: this.frame, index: i });
+  }
+
+  seekVideo(i) {
+    const v = this.video, t = Math.min(i / this.fps, v.duration - 0.001);
+    if (!v.seeking && Math.abs(v.currentTime - t) > 0.5 / this.fps) v.currentTime = t;
+  }
+
+  nearest(i) {
+    for (let d = 0; d < this.count; d++) {
+      if (this.images[i - d]) return this.images[i - d];
+      if (this.images[i + d]) return this.images[i + d];
+    }
+    return null;
+  }
+
+  draw(i) {
+    const src = this.video || this.nearest(i);
+    if (!src) return;
+    const sw = src.videoWidth || src.naturalWidth, sh = src.videoHeight || src.naturalHeight;
+    const { width: cw, height: ch } = this.canvas;
+    const scale = this.fit === "cover" ? Math.max(cw / sw, ch / sh) : Math.min(cw / sw, ch / sh);
+    const dw = sw * scale, dh = sh * scale;
+    const dx = (cw - dw) * this.focus[0], dy = (ch - dh) * this.focus[1];
+    this.ctx.clearRect(0, 0, cw, ch);
+    this.ctx.drawImage(src, dx, dy, dw, dh);
+    if (this.video ? !this.video.seeking : this.images[i]) this.shown = i;
+  }
+}
+
+// Scroll-Film: die Scrollposition wählt das Bild, Haltepunkte geben den Texten Zeit
+const abschnitt = document.querySelector('.film'), tafeln = [...abschnitt.querySelectorAll('.tafel')], weiter = abschnitt.querySelector('.pfeil');
+const klein = matchMedia('(max-width: 760px)').matches, BILDER = 110;
+window.film = new ScrollFilm({
+  section: abschnitt,
+  canvas: abschnitt.querySelector('canvas'),
+  frames: { count: BILDER, src: i => `film/${String(i).padStart(3, '0')}.webp` },
+  keys: [[0, 0], [.06, 0], [.25, 29], [.34, 29], [.53, 62], [.62, 62], [.74, 82], [.82, 82], [.95, 109], [1, 109]],
+  focus: klein ? [.5, .5] : [.42, .5],
+  onUpdate: ({ progress: p }) => {
+    tafeln.forEach(t => t.classList.toggle('da', p >= +t.dataset.von && p < +t.dataset.bis));
+    weiter.classList.toggle('weg', p > .03);
+  }
+});
+</script>
+<script>/* Möbelbilder mit Tiefe: Das gerenderte Bild bekommt eine Tiefenkarte (hell = nah).
+   Beim Scrollen und unter dem Mauszeiger verschiebt sich Nahes etwas mehr als Fernes, wie bei einer kleinen Kamerafahrt.
+   Ohne WebGL2, ohne Skript oder bei „weniger Bewegung“ bleibt das normale Bild stehen. */
+(() => {
+  const felder = [...document.querySelectorAll('.bild[data-tiefe]')];
+  if (!felder.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const flaeche = document.createElement('canvas'), gl = flaeche.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true });
+  if (!gl) return;
+  const VS = `#version 300 es
+in vec2 p; out vec2 u; void main(){ u = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;
+  const FS = `#version 300 es
+precision highp float; in vec2 u; out vec4 o; uniform sampler2D bild, tiefe; uniform vec2 ausschnitt, weg; uniform float fokus;
+void main(){ vec2 q = (vec2(u.x,1.-u.y)-.5)*ausschnitt*.972+.5, z = q;
+  for(int i=0;i<7;i++) z = q + weg*(texture(tiefe,z).r-fokus);
+  o = vec4(texture(bild,z,-.6).rgb,1.); }`;
+  const teil = (art, s) => { const x = gl.createShader(art); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+  const pr = gl.createProgram(); gl.attachShader(pr, teil(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, teil(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const ort = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ort); gl.vertexAttribPointer(ort, 2, gl.FLOAT, false, 0, 0);
+  const ein = n => gl.getUniformLocation(pr, n), E = { bild: ein('bild'), tiefe: ein('tiefe'), ausschnitt: ein('ausschnitt'), weg: ein('weg'), fokus: ein('fokus') };
+  gl.uniform1i(E.bild, 0); gl.uniform1i(E.tiefe, 1);
+  const textur = (img, fein) => {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, fein ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (fein) gl.generateMipmap(gl.TEXTURE_2D);
+    return t;
+  };
+  const alle = felder.map(el => ({ el, img: el.querySelector('img'), x: 0, y: 0, zx: 0, zy: 0, da: false }));
+
+  async function bereite(b) {
+    if (b.laedt) return; b.laedt = true;
+    try {
+      const t = new Image(); t.src = b.el.dataset.tiefe; b.img.loading = 'eager'; await Promise.all([t.decode(), b.img.decode()]);
+      b.t1 = textur(b.img, true); b.t2 = textur(t, false);
+      b.leinwand = document.createElement('canvas'); b.leinwand.setAttribute('aria-hidden', 'true'); b.stift = b.leinwand.getContext('2d'); b.el.append(b.leinwand); b.fertig = true; masse(b); wecke();
+    } catch (e) { /* z. B. per Doppelklick aus dem Ordner geöffnet: das Bild bleibt stehen */ }
+  }
+  function masse(b) {
+    const w = b.el.clientWidth, h = b.el.clientHeight; if (!w || !h) return; const f = Math.min(devicePixelRatio || 1, 3, b.img.naturalWidth / w);
+    b.leinwand.width = Math.round(w * f); b.leinwand.height = Math.round(h * f); const vi = b.img.naturalWidth / b.img.naturalHeight, vf = w / h; b.aus = vi > vf ? [vf / vi, 1] : [1, vi / vf]; b.neu = true;
+  }
+  function male(b) {
+    const w = b.leinwand.width, h = b.leinwand.height; if (flaeche.width < w || flaeche.height < h) { flaeche.width = Math.max(flaeche.width, w); flaeche.height = Math.max(flaeche.height, h); }
+    gl.viewport(0, flaeche.height - h, w, h); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, b.t1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b.t2);
+    gl.uniform2f(E.ausschnitt, ...b.aus); gl.uniform2f(E.weg, b.x * .021, b.y * .021); gl.uniform1f(E.fokus, .45); gl.drawArrays(gl.TRIANGLES, 0, 3); b.stift.drawImage(flaeche, 0, 0, w, h, 0, 0, w, h); b.el.classList.add('lebt');
+  }
+  let laeuft = false;
+  function wecke() { if (!laeuft) { laeuft = true; requestAnimationFrame(takt); } }
+  function takt() {
+    let weiter = false;
+    for (const b of alle) {
+      if (!b.da || !b.fertig) continue;
+      const r = b.el.getBoundingClientRect(), s = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2)));
+      const zx = Math.max(-1.3, Math.min(1.3, s + b.zx * .8)), zy = s * .35 + b.zy * .5, dx = zx - b.x, dy = zy - b.y;
+      if (Math.abs(dx) + Math.abs(dy) > .002) { b.x += dx * .12; b.y += dy * .12; weiter = b.neu = true; }
+      if (b.neu) { b.neu = false; male(b); }
+    }
+    laeuft = weiter; if (weiter) requestAnimationFrame(takt);
+  }
+  const auge = new IntersectionObserver(l => l.forEach(e => { const b = alle.find(q => q.el === e.target); b.da = e.isIntersecting; if (b.da) { bereite(b); wecke(); } }), { rootMargin: '250px 0px' });
+  const mass = 'ResizeObserver' in window ? new ResizeObserver(l => l.forEach(e => { const b = alle.find(q => q.el === e.target); if (b.fertig) { masse(b); wecke(); } })) : null;
+  for (const b of alle) {
+    auge.observe(b.el); mass?.observe(b.el); const karte = b.el.closest('li') || b.el;
+    karte.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = b.el.getBoundingClientRect(); b.zx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); b.zy = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)); wecke(); });
+    karte.addEventListener('pointerleave', () => { b.zx = b.zy = 0; wecke(); });
+  }
+  addEventListener('scroll', wecke, { passive: true });
+  window.__moebel = { alle, male, wecke };
+})();
+</script>
+</body>
+</html>

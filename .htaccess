@@ -9,6 +9,9 @@ Options -Indexes
 # Versteckte Dateien (.git, .gitignore, .DS_Store) sperren
 RedirectMatch 404 /\.(git|gitignore|DS_Store)
 
+# Frühere Projektseiten auf die Startseite leiten
+RedirectMatch 301 ^/referenzen/(projekt-1|join|sorella|voltwerk|lindner-holzwerk)\.html$ /
+
 # Sicherheits-Header
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
